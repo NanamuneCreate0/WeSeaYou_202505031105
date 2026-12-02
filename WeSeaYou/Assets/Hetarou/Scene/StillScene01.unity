@@ -25525,7 +25525,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &386420729
 Transform:
   m_ObjectHideFlags: 0
@@ -27912,7 +27912,7 @@ RectTransform:
   m_GameObject: {fileID: 473467501}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 80.36197}
-  m_LocalScale: {x: 1, y: 0, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1453492609}
@@ -44232,12 +44232,12 @@ GameObject:
   - component: {fileID: 891044375}
   - component: {fileID: 891044374}
   m_Layer: 5
-  m_Name: Image
+  m_Name: SeaNamePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &891044373
 RectTransform:
   m_ObjectHideFlags: 0
@@ -137172,11 +137172,14 @@ MonoBehaviour:
   _scenarioText: {fileID: 11400000, guid: 17a41a2ae8e61ce438d58b415b30db8c, type: 2}
   _messageText: {fileID: 1453492610}
   _nameText: {fileID: 1421035215}
-  _namePanels:
+  _nameTextPanels:
   - {fileID: 2145335174}
   - {fileID: 661459817}
   - {fileID: 2146957443}
   - {fileID: 1018989256}
+  _namePanels:
+  - {fileID: 1890393359}
+  - {fileID: 891044372}
   charDelay: 0.05
   slowCharDelay: 0.15
 --- !u!114 &1186874147
@@ -200154,7 +200157,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1666898584
 Transform:
   m_ObjectHideFlags: 0
@@ -204006,7 +204009,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1760777240
 Transform:
   m_ObjectHideFlags: 0
@@ -213738,12 +213741,12 @@ GameObject:
   - component: {fileID: 1890393362}
   - component: {fileID: 1890393361}
   m_Layer: 5
-  m_Name: Image (1)
+  m_Name: MareNamePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1890393360
 RectTransform:
   m_ObjectHideFlags: 0

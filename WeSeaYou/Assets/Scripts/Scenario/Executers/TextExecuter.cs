@@ -15,6 +15,7 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
     [Header("ï\é¶êÊUI")]
     [SerializeField] private TMP_Text _messageText;
     [SerializeField] private TMP_Text _nameText;
+    [SerializeField] private GameObject[] _nameTextPanels;
     [SerializeField] private GameObject[] _namePanels;
 
     [Header("ï\é¶ë¨ìx")]
@@ -48,7 +49,12 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
 
     public void Execute(ScenarioLine data, IScenarioContext context, Action onComplete)
     {
-        for (int i = 0; i < _namePanels.Length; i++)
+        //UIÇèâä˙âª
+        for (int i = 0; i < _nameTextPanels.Length; i++)
+        {
+            _nameTextPanels[i].SetActive(false);
+        }
+        for(int i = 0; i < _namePanels.Length; i++)
         {
             _namePanels[i].SetActive(false);
         }
@@ -126,16 +132,20 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
         switch (entry.Name)
         {
             case "MARE":
-                _namePanels[NAME_INDEX_MARE].SetActive(true);
+                _nameTextPanels[NAME_INDEX_MARE].SetActive(true);
+                _namePanels[0].SetActive(true);
                 break;
             case "SEA":
-                _namePanels[NAME_INDEX_SEA].SetActive(true);
+                _nameTextPanels[NAME_INDEX_SEA].SetActive(true);
+                _namePanels[1].SetActive(true); 
                 break;
             case "FKSEA":
-                _namePanels[NAME_INDEX_FKSEA].SetActive(true);
+                _nameTextPanels[NAME_INDEX_FKSEA].SetActive(true);
+                _namePanels[0].SetActive(true);
                 break;
             case "FKMARE":
-                _namePanels[NAME_INDEX_FKMARE].SetActive(true);
+                _nameTextPanels[NAME_INDEX_FKMARE].SetActive(true);
+                _namePanels[1].SetActive(true);
                 break;
             default:
                 Debug.LogWarning($"Unknown name: {entry.Name}");
