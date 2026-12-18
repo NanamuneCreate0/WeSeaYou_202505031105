@@ -301,11 +301,11 @@ public class SeaSkillExecutor : MonoBehaviour
                 chargeLevel = 1;
                 /////////////F‚ğ•Ï‚¦‚é‰©F
                 target.transform.parent.GetComponentInChildren<OperableObj>().UpdateColor(new Color(1f, 1f, 1f, 0.3f));
-                target.transform.parent.GetComponentInChildren<OperableObj>().UpdateSize(true);
             }
             else
             {
                 chargeLevel = 0;
+                target.transform.parent.GetComponentInChildren<OperableObj>().UpdateSize(true);
             }
         }
 

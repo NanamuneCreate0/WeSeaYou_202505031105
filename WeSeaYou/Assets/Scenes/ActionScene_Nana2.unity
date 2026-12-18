@@ -128015,7 +128015,7 @@ PrefabInstance:
       objectReference: {fileID: 966458788}
     - target: {fileID: 5878871774347067009, guid: dc995b3f1fd08b9449a1ab0f0a86c0ee, type: 3}
       propertyPath: jumpPower
-      value: 700
+      value: 770
       objectReference: {fileID: 0}
     - target: {fileID: 5878871774347067009, guid: dc995b3f1fd08b9449a1ab0f0a86c0ee, type: 3}
       propertyPath: moveSpeed
