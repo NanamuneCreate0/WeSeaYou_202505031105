@@ -57,7 +57,7 @@ public static class PublicStaticStatus
     //キーコンフィグ
     public static event Action ChangeKeyConfig;
 
-    private static bool skillRoutine_Config = true;
+    private static bool skillRoutine_Config = false;
     public static bool SkillRoutine_Config
     {
         get { return skillRoutine_Config; }

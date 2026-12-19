@@ -46,6 +46,10 @@ public class ChikyuWalk : MonoBehaviour//////Chikyu‚Æ‘‚¢‚Ä‚é‚¯‚ÇAÀÛ‚É‚Í‚Ç‚Á‚
     {
         rb = GetComponent<Rigidbody2D>();
         myCol = GetComponentInChildren<Collider2D>();
+        //Ú’n—p‚Ì’Ç‰Áˆ—‚±‚±‚©‚ç
+        landingFloor.SetLayerMask(LayerMask.GetMask("Ground", "FieldObj"));
+        landingFloor.SetNormalAngle(45f, 135f);
+        //Ú’n—p‚Ì’Ç‰Áˆ—‚±‚±‚Ü‚Å
     }
 
     void OnEnable()
@@ -95,6 +99,9 @@ public class ChikyuWalk : MonoBehaviour//////Chikyu‚Æ‘‚¢‚Ä‚é‚¯‚ÇAÀÛ‚É‚Í‚Ç‚Á‚
 
     void FixedUpdate()
     {
+        //Ú’n—p‚Ì’Ç‰Áˆ—‚±‚±‚©‚ç
+        landingBoostReady = rb.linearVelocityY < 0f && !myCol.IsTouching(landingFloor);
+        //Ú’n—p‚Ì’Ç‰Áˆ—‚±‚±‚Ü‚Å
         UpdateGrounding();
         UpdateAirState();//‹ó’†ƒAƒjƒ‚ğ”½‰f
         UpdateContinuousWalkState();
@@ -164,12 +171,47 @@ public class ChikyuWalk : MonoBehaviour//////Chikyu‚Æ‘‚¢‚Ä‚é‚¯‚ÇAÀÛ‚É‚Í‚Ç‚Á‚
         if (!wasGrounding && IsGrounding)
         {
             UpdateDirection(true);
+            /*
             rb.AddForce(
                 Vector2.right * inputX * rb.mass * 200
             );
+            */
         }
         wasGrounding = IsGrounding;
     }
+
+    //Ú’n—p‚Ì’Ç‰Áˆ—‚±‚±‚©‚ç
+    ContactFilter2D landingFloor;
+    bool landingBoostReady;
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        TryLandingBoost(collision);
+    }
+
+    // “¯‚¶ƒRƒ‰ƒCƒ_[‚Ì•Ç‚ÉG‚ê‚½‚Ü‚Ü°‚É’…’n‚µ‚½ê‡
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        TryLandingBoost(collision);
+    }
+
+    void TryLandingBoost(Collision2D collision)
+    {
+        if (!isActiveAndEnabled || !landingBoostReady ||
+            landingFloor.IsFilteringLayerMask(collision.gameObject)) return;
+
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            var contact = collision.GetContact(i);
+            if (contact.otherCollider != myCol ||
+                landingFloor.IsFilteringNormalAngle(contact.normal)) continue;
+
+            landingBoostReady = false;
+            rb.AddForce(Vector2.right * inputX * rb.mass * (200f * 2f / 3f));
+            break;
+        }
+    }
+    //Ú’n—p‚Ì’Ç‰Áˆ—‚±‚±‚Ü‚Å
 
     void UpdateAirState()
     {
@@ -275,7 +317,7 @@ public class ChikyuWalk : MonoBehaviour//////Chikyu‚Æ‘‚¢‚Ä‚é‚¯‚ÇAÀÛ‚É‚Í‚Ç‚Á‚
             }
         }
 
-        float moveMultiplier = IsGrounding ? 1f : 0.7f;
+        float moveMultiplier = 1f;
 
         // ‘–‚Á‚Ä‚¢‚éŠÔ‚ÍˆÚ“®‘¬“x‚ğ1.4”{‚É‚·‚é
         if (isRunning && IsGrounding)
