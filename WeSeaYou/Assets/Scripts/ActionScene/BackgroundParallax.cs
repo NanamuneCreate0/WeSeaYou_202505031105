@@ -21,6 +21,9 @@ public class BackgroundParallax : MonoBehaviour // AI作成、未検証
     private Camera mainCamera;
     private float lastCameraX;
 
+    private Sprite skyStrip;
+    private BackgroundLayer skyLayer;
+
     private void Start()
     {
         mainCamera = Camera.main;
@@ -38,7 +41,39 @@ public class BackgroundParallax : MonoBehaviour // AI作成、未検証
                 continue;
 
             layer.backgroundWidth = spriteRenderer.bounds.size.x;
+            if (skyLayer == null && spriteRenderer.sprite != null)
+            {
+                skyLayer = layer;
+                AddSky(spriteRenderer);
+            }
         }
+    }
+
+    private void AddSky(SpriteRenderer source)
+    {
+        // The first layer is the sky. Reuse its top-center pixel (#1D95FF)
+        // with the same material so the extension matches the imported texture.
+        Sprite sprite = source.sprite;
+        Rect rect = sprite.rect;
+        var pixel = new Rect(Mathf.Floor(rect.center.x), rect.yMax - 1, 1, 1);
+        skyStrip = Sprite.Create(sprite.texture, pixel, new Vector2(0.5f, 0f),
+            1f, 0, SpriteMeshType.FullRect);
+
+        var panel = new GameObject("SkyExtension", typeof(SpriteRenderer));
+        panel.layer = source.gameObject.layer;
+        panel.transform.SetParent(source.transform, false);
+        var sky = panel.GetComponent<SpriteRenderer>();
+        sky.sprite = skyStrip;
+        sky.sharedMaterial = source.sharedMaterial;
+        sky.color = source.color;
+        sky.sortingLayerID = source.sortingLayerID;
+        sky.sortingOrder = source.sortingOrder - 1;
+    }
+
+    private void OnDestroy()
+    {
+        if (skyStrip != null)
+            Destroy(skyStrip);
     }
 
     private void LateUpdate()
@@ -54,7 +89,7 @@ public class BackgroundParallax : MonoBehaviour // AI作成、未検証
             MoveBackground(
                 layer.background,
                 cameraMoveX,
-                layer.scrollRate
+                layer
             );
 
             foreach (GameObject copy in layer.copies)
@@ -65,7 +100,7 @@ public class BackgroundParallax : MonoBehaviour // AI作成、未検証
                 MoveBackground(
                     copy,
                     cameraMoveX,
-                    layer.scrollRate
+                    layer
                 );
             }
 
@@ -78,12 +113,27 @@ public class BackgroundParallax : MonoBehaviour // AI作成、未検証
     private void MoveBackground(
         GameObject background,
         float cameraMoveX,
-        float scrollRate)
+        BackgroundLayer layer)
     {
+        var renderer = background.GetComponent<SpriteRenderer>();
+        Bounds bounds = renderer.bounds;
+        float height = 2f * mainCamera.orthographicSize;
+        float bottom = mainCamera.transform.position.y - mainCamera.orthographicSize;
         Vector3 pos = background.transform.position;
 
-        pos.x += cameraMoveX * scrollRate;
-        pos.y = mainCamera.transform.position.y;
+        pos.x += cameraMoveX * layer.scrollRate;
+        pos.y += bottom - bounds.min.y;
+
+        if (layer == skyLayer)
+        {
+            Transform sky = background.transform.Find("SkyExtension");
+            float overlap = height / Mathf.Max(1, mainCamera.pixelHeight);
+            Vector3 scale = background.transform.lossyScale;
+            Bounds local = renderer.localBounds;
+            sky.localPosition = new Vector3(local.center.x, local.max.y - overlap / scale.y, 0f);
+            sky.localScale = new Vector3((bounds.size.x + overlap) / scale.x,
+                (Mathf.Max(0f, height - bounds.size.y) + 2f * overlap) / scale.y, 1f);
+        }
 
         background.transform.position = pos;
     }
@@ -121,28 +171,16 @@ public class BackgroundParallax : MonoBehaviour // AI作成、未検証
         SpriteRenderer leftSprite =
             leftmost.GetComponent<SpriteRenderer>();
 
-        if (rightSprite != null &&
-            rightSprite.bounds.max.x < cameraRight)
-        {
-            CreateCopy(
-                layer,
-                rightmost,
-                layer.backgroundWidth - overlap
-            );
-        }
-
-        if (leftSprite != null &&
-            leftSprite.bounds.min.x > cameraLeft)
-        {
-            CreateCopy(
-                layer,
-                leftmost,
-                -layer.backgroundWidth + overlap
-            );
-        }
+        float step = Mathf.Max(layer.backgroundWidth - overlap, layer.backgroundWidth * 0.5f);
+        int addRight = Mathf.CeilToInt((cameraRight - rightSprite.bounds.max.x) / step);
+        int addLeft = Mathf.CeilToInt((leftSprite.bounds.min.x - cameraLeft) / step);
+        for (int i = 0; i < addRight; i++)
+            rightmost = CreateCopy(layer, rightmost, step);
+        for (int i = 0; i < addLeft; i++)
+            leftmost = CreateCopy(layer, leftmost, -step);
     }
 
-    private void CreateCopy(
+    private GameObject CreateCopy(
         BackgroundLayer layer,
         GameObject source,
         float offsetX)
@@ -157,11 +195,11 @@ public class BackgroundParallax : MonoBehaviour // AI作成、未検証
         Vector3 pos = copy.transform.position;
 
         pos.x += offsetX;
-        pos.y = mainCamera.transform.position.y;
 
         copy.transform.position = pos;
 
         layer.copies.Add(copy);
+        return copy;
     }
 }
 /*using System.Collections.Generic;//1px重ねる前のスクリプト。細い隙間が見えてしまうため改変した
