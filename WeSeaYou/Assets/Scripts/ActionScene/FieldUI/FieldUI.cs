@@ -3,29 +3,12 @@ using Image = UnityEngine.UI.Image;
 using Mode = ActionModeChanger.ActionModeType;
 using GameMode = GameModeController_ActionScene.GameMode;
 
+// InputManager creates the bindings in Awake before this HUD reads them.
+[DefaultExecutionOrder(100)]
 public sealed class FieldUI : MonoBehaviour
 {
     private GameModeController_ActionScene controller;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    private static void Register()
-    {
-        UnityEngine.SceneManagement.SceneManager.sceneLoaded -= Attach;
-        UnityEngine.SceneManagement.SceneManager.sceneLoaded += Attach;
-    }
-
-    private static void Attach(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
-    {
-        if (scene.name != "ActionScene_Nana2") return;
-        var stage = FindFirstObjectByType<StageItemDisplayer>();
-        var collection = FindFirstObjectByType<CollectionItemDisplayer>();
-        if (!stage || !collection || FindFirstObjectByType<FieldUI>()) return;
-        var prefab = Resources.Load<GameObject>("FieldUI");
-        var hud = Instantiate(prefab, stage.transform.parent, false);
-        hud.transform.SetSiblingIndex(stage.transform.GetSiblingIndex());
-        stage.gameObject.SetActive(false);
-        collection.gameObject.SetActive(false);
-    }
     public Image front, back, label, chikyu, sea, combined, bag;
     public Sprite seaFace, mareFace, greySea, greyMare;
     public Sprite[] seaName, mareName, separateSkills, combinedSkills, bagFrames;

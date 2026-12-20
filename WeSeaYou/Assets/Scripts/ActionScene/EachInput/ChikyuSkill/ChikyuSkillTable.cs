@@ -13,9 +13,76 @@ public class ChikyuSkillTable : MonoBehaviour
     [SerializeField]
     private Sprite Transparent;
 
+    [SerializeField] private Image preview, decide;
+    [SerializeField] private Sprite normal, bomb, propeller, bombPropeller;
+    [SerializeField] private Sprite circle, cross, triangle, square;
+    [SerializeField] private Sprite circlePressed, crossPressed, trianglePressed, squarePressed;
+    [SerializeField] private Sprite leftShoulderPressed, rightShoulderPressed, leftPadPressed, rightPadPressed;
+    [SerializeField] private GameObject easyControls;
+
+    [SerializeField] private Image cancel, leftShoulder, rightShoulder;
+    [SerializeField] private Image leftPad, rightPad;
+    private Image pressed;
+    private float releaseTime;
+
+    public void PressDecide() => Press(decide, decide && decide.sprite == circle ? circlePressed : crossPressed);
+    public void PressCancel() => Press(cancel, cancel && cancel.sprite == triangle ? trianglePressed : squarePressed);
+
+    public void PressMove(UnityEngine.InputSystem.InputAction.CallbackContext ctx, bool right)
+    {
+        if (ctx.action != InputManager.Instance.actions.Player.Move)
+            Press(right ? rightShoulder : leftShoulder, right ? rightShoulderPressed : leftShoulderPressed);
+        else if (ctx.control.name != "leftStick")
+            Press(right ? rightPad : leftPad, right ? rightPadPressed : leftPadPressed);
+    }
+
+    private void Press(Image button, Sprite frame)
+    {
+        ResetButton();
+        if (!button || !button.isActiveAndEnabled) return;
+        pressed = button;
+        button.overrideSprite = frame;
+        releaseTime = Time.unscaledTime + 0.12f;
+    }
+
+    private void Update()
+    {
+        if (pressed && Time.unscaledTime >= releaseTime) ResetButton();
+    }
+
+    private void ResetButton()
+    {
+        if (pressed) pressed.overrideSprite = null;
+        pressed = null;
+    }
+
+    private void OnEnable()
+    {
+        PublicStaticStatus.ChangeKeyConfig += RefreshControls;
+    }
+
+    private void OnDisable()
+    {
+        ResetButton();
+        PublicStaticStatus.ChangeKeyConfig -= RefreshControls;
+    }
+
+    private void RefreshControls()
+    {
+        if (!decide) return;
+        ResetButton();
+        var binding = InputManager.Instance.actions.Player.Decide.bindings[0];
+        decide.sprite = binding.effectivePath == "<Gamepad>/buttonEast" ? circle : cross;
+        var player = InputManager.Instance.actions.Player;
+        var exit = PublicStaticStatus.SkillRoutine_Config ? player.SkillRoutine : player.ChikyuSkill;
+        cancel.sprite = exit.bindings[0].effectivePath == "<Gamepad>/buttonNorth" ? triangle : square;
+        easyControls.SetActive(PublicStaticStatus.EasyChikyuSkill_Config);
+    }
+
     public void ActivationStart()
     {
         TableItems.Clear();
+        RefreshControls();
         SetItems();
     }
 
@@ -43,6 +110,23 @@ public class ChikyuSkillTable : MonoBehaviour
 
     void SetItems()
     {
+        if (preview)
+        {
+            bool hasBomb = false, hasPropeller = false;
+            foreach (var item in TableItems)
+            {
+                hasBomb |= item.name == "Bomb";
+                hasPropeller |= item.name == "Propeller";
+            }
+            preview.sprite = hasBomb
+                ? (hasPropeller ? bombPropeller : bomb)
+                : (hasPropeller ? propeller : normal);
+            preview.SetNativeSize();
+            preview.enabled = TableItems.Count > 0;
+            return;
+        }
+
+        // Older scenes still use the three ingredient slots.
         for (int i = 0; i < 3; ++i)
         {
             if (TableItems.Count > i)

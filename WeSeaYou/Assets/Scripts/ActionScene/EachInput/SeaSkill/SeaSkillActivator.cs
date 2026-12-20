@@ -9,6 +9,12 @@ public class SeaSkillActivator : MonoBehaviour
     [SerializeField] private GameObject seaSkillUI;
     [SerializeField] private ShockWaveManager _shockWaveManager;
 
+    private void Awake()
+    {
+        var guide = Resources.Load<SeaSkillTargetGuide>("SeaSkillTargetGuide");
+        Instantiate(guide, seaSkillUI.transform, false).Bind(seaSkillExecuter);
+    }
+
     private void OnEnable()
     {
         ActionModeChanger.ActionModeChangeEvent += GetActionModeChange;

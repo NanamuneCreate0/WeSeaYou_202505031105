@@ -16,3 +16,7 @@
 左から2番目のTV（角パワー案内）は同じスクリプトで4通りのプレハブを切り替える。前半1.2秒は `SwapABXY` がONなら△、OFFなら□。後半1.8秒は `EasyUtyuSkill_Config` がONなら簡単、OFFなら上級。各プレハブの専用Animator Controllerで前半と後半を順にループする。
 
 3台目も同じスクリプトで `PublicStaticStatus.EasyUtyuSkill_Config` に合わせる。簡単操作（ON）は `PowerJunp_Down`、上級操作（OFF）は `PowerJunp_R`。4・5台目の切り替えは指示を待つ。
+
+## 宝箱の画像と Scale
+
+宝箱は元の Area1・Area2・Area3 を基準にする。後発の Area1_202612・Area2_202612 などでは、対応する元エリアの画像と Scale に合わせる。宝箱本体と Sprite の Scale はいずれも (1, 1, 1)。画像は Area1 が takarabako_1、Area2 が takarabako_3、Area3 が takarabako_5（32 × 32、PPU 32）。

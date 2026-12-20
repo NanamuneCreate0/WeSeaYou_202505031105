@@ -131,68 +131,35 @@ public class SeaSkillExecutor : MonoBehaviour
         SetTarget(best);
     }
 
-    void SelectRight(InputAction.CallbackContext ctx)
+    public Collider2D CurrentTarget => target;
+
+    // The button hints and selection must resolve ties in the same order.
+    public Collider2D GetNeighbor(bool right)
     {
-        if (!skillActivated) { return; }
-        RefreshCandidates();
-        Debug.Log("SelectRightTarget");
-        // ˆê”Ô‹ß‚¢¶‚ð’T‚·
-        if (target == null) return;
+        if (!target) return null;
         Collider2D best = null;
         float currentX = target.transform.position.x;
         float bestDiff = float.MaxValue;
-        foreach (Collider2D col in _candidates)
+        foreach (var candidate in _candidates)
         {
-            if (col == null) continue;
-            if (col == target) continue;
-
-            float diff = col.transform.position.x - currentX;
-            if (diff > 0f)
-            {
-                if (diff < bestDiff)
-                {
-                    bestDiff = diff;
-                    best = col;
-                }
-            }
+            if (!candidate || !candidate.isActiveAndEnabled || candidate == target) continue;
+            float diff = (candidate.transform.position.x - currentX) * (right ? 1f : -1f);
+            if (diff <= 0f || diff >= bestDiff) continue;
+            bestDiff = diff;
+            best = candidate;
         }
-        //target‚É“–‚Ä‚Í‚ß‚é
-        if (best != null)
-        {
-            SetTarget(best);
-        }
+        return best;
     }
-    void SelectLeft(InputAction.CallbackContext ctx)
+
+    private void SelectRight(InputAction.CallbackContext ctx) => SelectNeighbor(true);
+    private void SelectLeft(InputAction.CallbackContext ctx) => SelectNeighbor(false);
+
+    private void SelectNeighbor(bool right)
     {
-        if (!skillActivated) { return; }
+        if (!skillActivated) return;
         RefreshCandidates();
-        Debug.Log("SelectLeftTarget");
-        // ˆê”Ô‹ß‚¢¶‚ð’T‚·
-        if (target == null) return;
-        Collider2D best = null;
-        float currentX = target.transform.position.x;
-        float bestDiff = float.MaxValue;
-        foreach (Collider2D col in _candidates)
-        {
-            if (col == null) continue;
-            if (col == target) continue;
-
-            float diff = currentX - col.transform.position.x;
-
-            if (diff > 0f)
-            {
-                if (diff < bestDiff)
-                {
-                    bestDiff = diff;
-                    best = col;
-                }
-            }
-        }
-        //target‚É“–‚Ä‚Í‚ß‚é
-        if (best != null)
-        {
-            SetTarget(best);
-        }
+        var next = GetNeighbor(right);
+        if (next) SetTarget(next);
     }
 
     private void RefreshCandidates()
