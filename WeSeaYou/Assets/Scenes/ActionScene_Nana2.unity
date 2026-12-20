@@ -248507,8 +248507,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7731765f4285504449555b0fe6359e89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  offset: {x: 0, y: 0, z: 0}
   promptText: {fileID: 1429673125}
+  cross:
+  - {fileID: 1162898157, guid: b60dc5eeaf759b7408c49d651960a986, type: 3}
+  - {fileID: -1538298153, guid: b60dc5eeaf759b7408c49d651960a986, type: 3}
+  circle:
+  - {fileID: 1679571274, guid: b60dc5eeaf759b7408c49d651960a986, type: 3}
+  - {fileID: -1130705133, guid: b60dc5eeaf759b7408c49d651960a986, type: 3}
+  frameSeconds: 0.35
 --- !u!114 &1429673125
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248529,7 +248535,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "A:\u3057\u3089\u3079\u308B"
+  m_text: ":\u3057\u3089\u3079\u308B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ce1c081c3bf41c04aace541a1cb9f5ac, type: 2}
   m_sharedMaterial: {fileID: 5602766222758929862, guid: ce1c081c3bf41c04aace541a1cb9f5ac, type: 2}
