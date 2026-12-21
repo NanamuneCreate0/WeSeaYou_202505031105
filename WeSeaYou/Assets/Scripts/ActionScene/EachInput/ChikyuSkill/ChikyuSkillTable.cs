@@ -48,6 +48,15 @@ public class ChikyuSkillTable : MonoBehaviour
     private void Update()
     {
         if (pressed && Time.unscaledTime >= releaseTime) ResetButton();
+        if (!decide || !cancel) return;
+
+        var player = InputManager.Instance.actions.Player;
+        var exit = PublicStaticStatus.SkillRoutine_Config ? player.SkillRoutine : player.ChikyuSkill;
+        bool pulse = (Time.time - hintStart) % 1.5f >= 1f;
+        decide.overrideSprite = pulse || pressed == decide || player.Decide.IsPressed()
+            ? (decide.sprite == circle ? circlePressed : crossPressed) : null;
+        cancel.overrideSprite = pulse || pressed == cancel || exit.IsPressed()
+            ? (cancel.sprite == triangle ? trianglePressed : squarePressed) : null;
     }
 
     private void ResetButton()
@@ -55,6 +64,8 @@ public class ChikyuSkillTable : MonoBehaviour
         if (pressed) pressed.overrideSprite = null;
         pressed = null;
     }
+
+    private float hintStart;
 
     private void OnEnable()
     {
@@ -64,6 +75,8 @@ public class ChikyuSkillTable : MonoBehaviour
     private void OnDisable()
     {
         ResetButton();
+        if (decide) decide.overrideSprite = null;
+        if (cancel) cancel.overrideSprite = null;
         PublicStaticStatus.ChangeKeyConfig -= RefreshControls;
     }
 
@@ -71,6 +84,7 @@ public class ChikyuSkillTable : MonoBehaviour
     {
         if (!decide) return;
         ResetButton();
+        hintStart = Time.time;
         var binding = InputManager.Instance.actions.Player.Decide.bindings[0];
         decide.sprite = binding.effectivePath == "<Gamepad>/buttonEast" ? circle : cross;
         var player = InputManager.Instance.actions.Player;
@@ -121,7 +135,7 @@ public class ChikyuSkillTable : MonoBehaviour
             preview.sprite = hasBomb
                 ? (hasPropeller ? bombPropeller : bomb)
                 : (hasPropeller ? propeller : normal);
-            preview.SetNativeSize();
+            // Keep the preview inside its fixed frame, including taller propeller sprites.
             preview.enabled = TableItems.Count > 0;
             return;
         }

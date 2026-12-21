@@ -1,0 +1,631 @@
+fileFormatVersion: 2
+guid: a05145023c89e274aac829d5487820df
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4446872492210485272
+    second: UI_Key_Cancel_0
+  - first:
+      213: 4241039192036027227
+    second: UI_Key_Cancel_1
+  - first:
+      213: 1038039664587502362
+    second: UI_Key_Cancel_2
+  - first:
+      213: 2732835413524536238
+    second: UI_Key_Cancel_3
+  - first:
+      213: -2262927554410088659
+    second: UI_Key_Cancel_4
+  - first:
+      213: 1118237091280973101
+    second: UI_Key_Cancel_5
+  - first:
+      213: -5087743103050761040
+    second: UI_Key_Cancel_6
+  - first:
+      213: 3735246294557380436
+    second: UI_Key_Cancel_7
+  - first:
+      213: 6795404851484635334
+    second: UI_Key_Cancel_8
+  - first:
+      213: -6690898475796077490
+    second: UI_Key_Cancel_9
+  - first:
+      213: -8191199152698751868
+    second: UI_Key_Cancel_10
+  - first:
+      213: -3801551228894131512
+    second: UI_Key_Cancel_11
+  - first:
+      213: 1872083922030850603
+    second: UI_Key_Cancel_12
+  - first:
+      213: 2831425427873454125
+    second: UI_Key_Cancel_13
+  - first:
+      213: 4539221004813496075
+    second: UI_Key_Cancel_14
+  - first:
+      213: 1866444024405634769
+    second: UI_Key_Cancel_15
+  - first:
+      213: -2718358776963590111
+    second: UI_Key_Cancel_16
+  - first:
+      213: 1655120559463231123
+    second: UI_Key_Cancel_17
+  - first:
+      213: 4702559410748798157
+    second: UI_Key_Cancel_18
+  - first:
+      213: 9116434271683860315
+    second: UI_Key_Cancel_19
+  - first:
+      213: -776353498480011996
+    second: UI_Key_Cancel_20
+  - first:
+      213: 2220043492800437890
+    second: UI_Key_Cancel_21
+  - first:
+      213: 1339130838382082485
+    second: UI_Key_Cancel_22
+  - first:
+      213: -5690137865659714523
+    second: UI_Key_Cancel_23
+  - first:
+      213: 8285666276506091042
+    second: UI_Key_Cancel_24
+  - first:
+      213: -5811914287701448739
+    second: UI_Key_Cancel_25
+  - first:
+      213: 2060511506148371327
+    second: UI_Key_Cancel_26
+  - first:
+      213: 4471124606976054464
+    second: UI_Key_Cancel_27
+  - first:
+      213: -4816365314118118112
+    second: UI_Key_Cancel_28
+  - first:
+      213: 937524616743305384
+    second: UI_Key_Cancel_29
+  - first:
+      213: -329282018891441763
+    second: UI_Key_Cancel_30
+  - first:
+      213: 5590410911140779599
+    second: UI_Key_Cancel_31
+  - first:
+      213: 4657521902493025147
+    second: UI_Key_Cancel_32
+  - first:
+      213: -7505905972543124510
+    second: UI_Key_Cancel_33
+  - first:
+      213: 7792001787620983751
+    second: UI_Key_Cancel_34
+  - first:
+      213: 391466116070330118
+    second: UI_Key_Cancel_35
+  - first:
+      213: 1081312483326950982
+    second: UI_Key_Cancel_36
+  - first:
+      213: 102249787549610116
+    second: UI_Key_Cancel_37
+  - first:
+      213: 3605308371302384469
+    second: UI_Key_Cancel_38
+  - first:
+      213: -3597083240166311030
+    second: UI_Key_Cancel_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI_Key_Cancel_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b466c87057fbe04bbd76de14d27bacf
+      internalID: -1739000767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b8e040803364174db90be462531d0cf
+      internalID: -1423136559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3684fd18795b66547bdd20a9df980b38
+      internalID: 1691338054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4610e6bbc015e8b498958869cee66ef1
+      internalID: 526673809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b1c52ece85b49a41ae9743898f8b365
+      internalID: 544299288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_5
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 640e10897f51f2e40916148c561f52d1
+      internalID: -1269199276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_6
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dffef61d82feae4e97cf85b9909642d
+      internalID: 1979649548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_7
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f72ff1102f065b4f8d9aa7ac23bd742
+      internalID: -148812519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d93e60fab52d374fb3135894f2a2ae9
+      internalID: 1353707112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_9
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d13754f61337fcd498eeb29e893cee80
+      internalID: -1336204747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9df3fe7d5031bb4187bc4d7ba48d2e2
+      internalID: -1248294924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_11
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 896ec426bbc1d0543a5f6d659b303f17
+      internalID: -324012659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77400bd574521ee44ba6598be2578141
+      internalID: -956845082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_13
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9926e944437eab847a66cf33bf5a3c2e
+      internalID: -930937303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_14
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90983d6c425923d4fa5605e0dd6705ec
+      internalID: 2014077143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Key_Cancel_15
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c39bb04de1a72f47b0571d74f2e1e54
+      internalID: -1043860421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4b3b172ccc8aa6744b00d40a10e521f9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      UI_Key_Cancel_0: -1739000767
+      UI_Key_Cancel_1: -1423136559
+      UI_Key_Cancel_10: -1248294924
+      UI_Key_Cancel_11: -324012659
+      UI_Key_Cancel_12: -956845082
+      UI_Key_Cancel_13: -930937303
+      UI_Key_Cancel_14: 2014077143
+      UI_Key_Cancel_15: -1043860421
+      UI_Key_Cancel_2: 1691338054
+      UI_Key_Cancel_3: 526673809
+      UI_Key_Cancel_4: 544299288
+      UI_Key_Cancel_5: -1269199276
+      UI_Key_Cancel_6: 1979649548
+      UI_Key_Cancel_7: -148812519
+      UI_Key_Cancel_8: 1353707112
+      UI_Key_Cancel_9: -1336204747
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

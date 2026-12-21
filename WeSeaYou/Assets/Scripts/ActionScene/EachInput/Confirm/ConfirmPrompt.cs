@@ -18,14 +18,15 @@ public class ConfirmPrompt : MonoBehaviour
         // Keep the text-only prompt in scenes without button sprites.
         if (cross?.Length == 2 && circle?.Length == 2)
         {
-            const float size = 48f;
             const float gap = 6f;
             icon = new GameObject("DecideButton", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
             icon.gameObject.layer = promptText.gameObject.layer;
             icon.raycastTarget = false;
             var rect = icon.rectTransform;
             rect.SetParent(promptText.transform, false);
-            rect.sizeDelta = Vector2.one * size;
+            icon.sprite = cross[0];
+            icon.SetNativeSize();
+            float size = rect.rect.width;
             float width = promptText.GetPreferredValues(promptText.text).x;
             promptText.margin = new Vector4(size + gap, 0, 0, 0);
             rect.anchoredPosition = new Vector2(-Mathf.Round((width + gap) / 2f), 0);

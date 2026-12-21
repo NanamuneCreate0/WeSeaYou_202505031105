@@ -13,6 +13,8 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
     [SerializeField] private Sprite triangle, trianglePressed, square, squarePressed;
     private InputAction cancelAction;
 
+    private float hintStart;
+
     private void OnEnable()
     {
         PublicStaticStatus.ChangeKeyConfig += Refresh;
@@ -38,6 +40,7 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
         cancelAction = PublicStaticStatus.SkillRoutine_Config ? player.SkillRoutine : player.SeaSkill;
         cancelAction.started += PressCancel;
         cancel.sprite = cancelAction.bindings[0].effectivePath == "<Gamepad>/buttonNorth" ? triangle : square;
+        hintStart = Time.time;
         ResetFrames();
     }
 
@@ -55,6 +58,8 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
         if (simple && action.activeControl?.name == "leftStick")
             input = Vector2.zero;
 
+        bool showPress = cancelAction.IsPressed() || (Time.time - hintStart) % 1.5f >= 1f;
+        cancel.overrideSprite = showPress ? (cancel.sprite == triangle ? trianglePressed : squarePressed) : null;
         SetFrames(simple, input);
     }
 
@@ -70,8 +75,18 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
         var left = simple ? leftPad : leftR;
         var right = simple ? rightPad : rightR;
         var down = simple ? downPad : downR;
-        left.overrideSprite = input.x < -0.1f ? (simple ? leftPadPressed : leftRPressed) : null;
-        right.overrideSprite = input.x > 0.1f ? (simple ? rightPadPressed : rightRPressed) : null;
-        down.overrideSprite = input.y < -0.5f ? (simple ? downPadPressed : downRPressed) : null;
+        bool movingDown = input.y < -0.5f;
+        bool movingLeft = input.x < -0.1f;
+        bool movingRight = input.x > 0.1f;
+        bool idle = !movingDown && !movingLeft && !movingRight;
+        float phase = (Time.time - hintStart) % 2f;
+
+        // One shared slot. Show the jump direction on diagonal input.
+        left.enabled = idle ? phase < 0.5f : movingLeft && !movingDown;
+        right.enabled = idle ? phase >= 0.5f && phase < 1f : movingRight && !movingDown;
+        down.enabled = idle ? phase >= 1f : movingDown;
+        left.overrideSprite = movingLeft ? (simple ? leftPadPressed : leftRPressed) : null;
+        right.overrideSprite = movingRight ? (simple ? rightPadPressed : rightRPressed) : null;
+        down.overrideSprite = movingDown ? (simple ? downPadPressed : downRPressed) : null;
     }
 }

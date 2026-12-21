@@ -104,7 +104,7 @@ public sealed class FieldUI : MonoBehaviour
         Sprite frame = bagFrames[index];
         if (bag.sprite == frame) return;
         bag.sprite = frame;
-        bag.rectTransform.sizeDelta = frame.rect.size * 3;
+        bag.SetNativeSize();
     }
 
     private void Update()
