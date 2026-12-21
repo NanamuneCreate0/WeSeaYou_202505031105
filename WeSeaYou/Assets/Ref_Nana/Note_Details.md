@@ -2,6 +2,14 @@
 
 [Note.md](Note.md) と同じく、NanamuneCreate0 本人のチャットでのみ適用・更新する。
 
+## ActionScene の現行ステージ
+
+SceneInitializer_ActionScene で採用した以下の 3 ステージを、今後の作業では現行ステージとして扱う。
+
+- `Area1_20261220`
+- `Area2_20261220`
+- `Area3_20261220`
+
 ## スキルの操作
 
 - 合成には「簡単操作」と「上級操作」がある。

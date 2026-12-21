@@ -16,6 +16,15 @@ public class MainCamera : MonoBehaviour
 
     [SerializeField]
     GameObject borderObjRight;
+
+    private Camera view;
+    private bool initialPositionSet;
+
+    private void Awake()
+    {
+        view = MyMainCamera.GetComponent<Camera>();
+    }
+
     void Update()
     {
         // ÉJÉÅÉâí«è]êÊ
@@ -26,23 +35,36 @@ public class MainCamera : MonoBehaviour
         ) + Misalignment;
 
         // ÉJÉÅÉâíÜêSÇÃXà⁄ìÆîÕàÕÇåvéZ
-        float cameraMinX = borderObjLeft.transform.position.x + 10f;
-        float cameraMaxX = borderObjRight.transform.position.x - 10f;
+        float left = borderObjLeft.transform.position.x;
+        float right = borderObjRight.transform.position.x;
+        float halfWidth = view.orthographicSize * view.aspect;
+        float cameraMinX = left + halfWidth;
+        float cameraMaxX = right - halfWidth;
+        // Center the view if the entire area is narrower than the viewport.
+        if (cameraMinX > cameraMaxX)
+            cameraMinX = cameraMaxX = (left + right) * 0.5f;
 
-        // Xé≤ÇæÇØà⁄ìÆîÕàÕì‡Ç…êßå¿
-        targetPos.x = Mathf.Clamp(
-            targetPos.x,
-            cameraMinX,
-            cameraMaxX
-        );
+        targetPos.x = Mathf.Clamp(targetPos.x, cameraMinX, cameraMaxX);
+
+        // Start places the player before the first Update and camera render.
+        if (!initialPositionSet)
+        {
+            MyMainCamera.transform.position = targetPos;
+            initialPositionSet = true;
+            return;
+        }
 
         // ÉJÉÅÉâí«è]
-        MyMainCamera.transform.position = Vector3.Lerp(
+        Vector3 next = Vector3.Lerp(
             targetPos,
             MyMainCamera.transform.position,
             Mathf.Pow(0.1f, Time.deltaTime)
         );
+        // Resizing the viewport can put the previous position outside the new bounds.
+        next.x = Mathf.Clamp(next.x, cameraMinX, cameraMaxX);
+        MyMainCamera.transform.position = next;
     }
+
     public void SetBorderObjects(GameObject left, GameObject right)
     {
         borderObjLeft = left;
