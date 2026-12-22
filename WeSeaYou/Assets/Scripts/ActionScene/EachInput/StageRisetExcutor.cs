@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class StageResetExcutor : MonoBehaviour
@@ -36,6 +35,6 @@ public class StageResetExcutor : MonoBehaviour
 
     private void StageReset()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        StageCheckpoint.Retry();
     }
 }

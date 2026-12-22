@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class FallDeathExcuter : MonoBehaviour
 {
@@ -12,7 +11,7 @@ public class FallDeathExcuter : MonoBehaviour
 
         if (player.position.y <= deathY)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            StageCheckpoint.Retry();
         }
     }
 }

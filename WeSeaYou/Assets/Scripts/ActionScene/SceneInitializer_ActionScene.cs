@@ -40,13 +40,14 @@ public class SceneInitializer_ActionScene : MonoBehaviour
         actionModeChanger.ChangeActionMode(ActionModeChanger.ActionModeType.Neutral, ActionModeChanger.ActionModeType.Neutral);
         DebugFunction();
         //Chapter‚É‘Š“–‚·‚éStage‚ð—LŒø‰»
-        ActivateChapterArea();
+        GameObject area = ActivateChapterArea();
+        Vector3 spawn = StageCheckpoint.ResolveSpawn(area, StartObj.transform.position);
 
         foreach (StartObjectToPlace so in objects)
         {
             if (so.obj != null)
             {
-                so.obj.transform.position = StartObj.transform.position + so.offset;
+                so.obj.transform.position = spawn + so.offset;
             }
         }
 
@@ -55,7 +56,7 @@ public class SceneInitializer_ActionScene : MonoBehaviour
         SubBGMManager_ActionScene.Instance.PlayBGM(BGM2);
     }
 
-    private void ActivateChapterArea()
+    private GameObject ActivateChapterArea()
     {
         GameObject selectedArea = PublicStaticStatus.ClearedChapter switch
         {
@@ -71,6 +72,7 @@ public class SceneInitializer_ActionScene : MonoBehaviour
                 sibling.gameObject.SetActive(false);
         }
         selectedArea.SetActive(true);
+        return selectedArea;
     }
 
     public void SetStartObj(GameObject startObj)

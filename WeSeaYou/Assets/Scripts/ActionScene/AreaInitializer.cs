@@ -17,6 +17,10 @@ public class AreaInitializer : MonoBehaviour
     [SerializeField]
     GameObject startObj;
 
+    [SerializeField, Tooltip("Chapter to load after reaching the goal. None keeps the original progression.")]
+    private PublicStaticStatus.Chapter goalChapter = PublicStaticStatus.Chapter.None;
+    public PublicStaticStatus.Chapter GoalChapter => goalChapter;
+
     private void Awake()
     {
         mainCamera.SetBorderObjects(borderObjLeft, borderObjRight);
