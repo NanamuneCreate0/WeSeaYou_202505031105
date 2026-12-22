@@ -4,6 +4,7 @@ public class MultiTargetActivatorOnActivate : MonoBehaviour, IActivatable
 {
     [SerializeField] private MonoBehaviour[] targets;
 
+    public System.Collections.Generic.IEnumerable<MonoBehaviour> Targets => targets;
     private IActivatable[] _activatables;
 
     private void Awake()
