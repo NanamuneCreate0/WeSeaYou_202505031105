@@ -10,6 +10,7 @@ public class GameAssets : ScriptableObject
     [Header("SE")]
     public AudioClip landingSE;
     public AudioClip heavyLandingSE;
+    public AudioClip puzzleSolvedSE;
     public AudioClip bombSE;
     public AudioClip getSE;
     public AudioClip MenuSE;

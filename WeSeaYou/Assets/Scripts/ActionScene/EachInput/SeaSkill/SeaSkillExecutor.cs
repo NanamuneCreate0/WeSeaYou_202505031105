@@ -7,7 +7,7 @@ public class SeaSkillExecutor : MonoBehaviour
 {
     public event Action<Collider2D, bool> CandidateStateChanged;
     public event Action<Collider2D, bool> TargetStateChanged;
-    [SerializeField] public float SkillRadius { get; private set; } = 5f;
+    [SerializeField] public float SkillRadius { get; private set; } = 8f;
     [SerializeField] private GameObject _player;
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] float resistance;
@@ -131,68 +131,36 @@ public class SeaSkillExecutor : MonoBehaviour
         SetTarget(best);
     }
 
-    void SelectRight(InputAction.CallbackContext ctx)
+    public Collider2D CurrentTarget => target;
+    public BoxCollider2D PlayerBody => _player.GetComponentInChildren<BoxCollider2D>();
+
+    // The button hints and selection must resolve ties in the same order.
+    public Collider2D GetNeighbor(bool right)
     {
-        if (!skillActivated) { return; }
-        RefreshCandidates();
-        Debug.Log("SelectRightTarget");
-        // àÍî‘ãﬂÇ¢ç∂ÇíTÇ∑
-        if (target == null) return;
+        if (!target) return null;
         Collider2D best = null;
         float currentX = target.transform.position.x;
         float bestDiff = float.MaxValue;
-        foreach (Collider2D col in _candidates)
+        foreach (var candidate in _candidates)
         {
-            if (col == null) continue;
-            if (col == target) continue;
-
-            float diff = col.transform.position.x - currentX;
-            if (diff > 0f)
-            {
-                if (diff < bestDiff)
-                {
-                    bestDiff = diff;
-                    best = col;
-                }
-            }
+            if (!candidate || !candidate.isActiveAndEnabled || candidate == target) continue;
+            float diff = (candidate.transform.position.x - currentX) * (right ? 1f : -1f);
+            if (diff <= 0f || diff >= bestDiff) continue;
+            bestDiff = diff;
+            best = candidate;
         }
-        //targetÇ…ìñÇƒÇÕÇﬂÇÈ
-        if (best != null)
-        {
-            SetTarget(best);
-        }
+        return best;
     }
-    void SelectLeft(InputAction.CallbackContext ctx)
+
+    private void SelectRight(InputAction.CallbackContext ctx) => SelectNeighbor(true);
+    private void SelectLeft(InputAction.CallbackContext ctx) => SelectNeighbor(false);
+
+    private void SelectNeighbor(bool right)
     {
-        if (!skillActivated) { return; }
+        if (!skillActivated) return;
         RefreshCandidates();
-        Debug.Log("SelectLeftTarget");
-        // àÍî‘ãﬂÇ¢ç∂ÇíTÇ∑
-        if (target == null) return;
-        Collider2D best = null;
-        float currentX = target.transform.position.x;
-        float bestDiff = float.MaxValue;
-        foreach (Collider2D col in _candidates)
-        {
-            if (col == null) continue;
-            if (col == target) continue;
-
-            float diff = currentX - col.transform.position.x;
-
-            if (diff > 0f)
-            {
-                if (diff < bestDiff)
-                {
-                    bestDiff = diff;
-                    best = col;
-                }
-            }
-        }
-        //targetÇ…ìñÇƒÇÕÇﬂÇÈ
-        if (best != null)
-        {
-            SetTarget(best);
-        }
+        var next = GetNeighbor(right);
+        if (next) SetTarget(next);
     }
 
     private void RefreshCandidates()
@@ -255,7 +223,15 @@ public class SeaSkillExecutor : MonoBehaviour
     }
     private void HandleJump()
     {
-        Vector2 input = InputManager.Instance.actions.Player.SeaSkillMove.ReadValue<Vector2>();
+        Vector2 input = Vector2.zero;
+        if(PublicStaticStatus.EasyUtyuSkill_Config)
+        {
+            input = InputManager.Instance.actions.Player.Move.ReadValue<Vector2>();
+        }
+        else
+        {
+            input = InputManager.Instance.actions.Player.SeaSkillMove.ReadValue<Vector2>();
+        }
         IsGrounding = GroundUtil.CheckGrounded(
             target,
             out Collider2D col,
@@ -297,6 +273,7 @@ public class SeaSkillExecutor : MonoBehaviour
             else
             {
                 chargeLevel = 0;
+                target.transform.parent.GetComponentInChildren<OperableObj>().UpdateSize(true);
             }
         }
 
@@ -316,6 +293,7 @@ public class SeaSkillExecutor : MonoBehaviour
             chargeLevel = 0;
             /////////////êFÇïœÇ¶ÇÈå≥ÇÃêF
             target.transform.parent.GetComponentInChildren<OperableObj>().UpdateColor();
+            target.transform.parent.GetComponentInChildren<OperableObj>().UpdateSize(false);
             (target.transform.parent != null ? target.transform.parent.GetComponentInChildren<Rigidbody2D>() : target.GetComponent<Rigidbody2D>())
                 .AddForce(Vector2.up * jumpForce* (target.transform.parent != null ? target.transform.parent.GetComponentInChildren<Rigidbody2D>() : target.GetComponent<Rigidbody2D>()).mass, ForceMode2D.Impulse);
 
@@ -329,7 +307,15 @@ public class SeaSkillExecutor : MonoBehaviour
         Rigidbody2D rb = target.transform.parent != null ? target.transform.parent.GetComponentInChildren<Rigidbody2D>() : target.GetComponent<Rigidbody2D>();
         if (rb == null) { return; }
 
-        Vector2 input = InputManager.Instance.actions.Player.SeaSkillMove.ReadValue<Vector2>();
+        Vector2 input = Vector2.zero;
+        if (PublicStaticStatus.EasyUtyuSkill_Config)
+        {
+            input = InputManager.Instance.actions.Player.Move.ReadValue<Vector2>();
+        }
+        else
+        {
+            input = InputManager.Instance.actions.Player.SeaSkillMove.ReadValue<Vector2>();
+        }
 
         //à⁄ìÆè∞Ç…ÇÊÇÈë¨ìx
         float groundVelocityX = 0f;
@@ -356,7 +342,7 @@ public class SeaSkillExecutor : MonoBehaviour
             : 0.7f;
 
         rb.AddForce(
-            Vector2.right * input.x * moveSpeed * moveMultiplier
+            Vector2.right * input.x * moveSpeed * moveMultiplier* (target.transform.parent != null ? target.transform.parent.GetComponentInChildren<Rigidbody2D>() : target.GetComponent<Rigidbody2D>()).mass
         );
 
         float resistanceForce =

@@ -49,7 +49,11 @@ public class PressurePlateActivator : MonoBehaviour//e‚ğ”j‰ó‚·‚é‚æ‚¤‚É‚µ‚Ä‚éˆê’
 
         targetTransform.position = endPosition;
 
-        _target?.Activate();
+        var cameraRig = FindFirstObjectByType<MainCamera>();
+        if (_target != null && cameraRig && cameraRig.isActiveAndEnabled)
+            cameraRig.RevealSwitch(endPosition, activatableMonoBehaviour);
+        else
+            _target?.Activate();
 
         Destroy(PressurePlateUpper);
     }

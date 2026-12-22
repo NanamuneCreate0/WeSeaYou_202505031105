@@ -28,6 +28,7 @@ public class StageItemDisplayer : MonoBehaviour
         {
             Image image = Instantiate(itemPrefab, parent);
             image.sprite = item.sprite;
+            image.SetNativeSize();
         }
     }
 }

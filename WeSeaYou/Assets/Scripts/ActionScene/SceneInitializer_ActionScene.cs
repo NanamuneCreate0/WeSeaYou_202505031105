@@ -32,28 +32,16 @@ public class SceneInitializer_ActionScene : MonoBehaviour
     void Start()
     {
         Application.targetFrameRate = 60;
+
+        //各ボタンの初期化は各々Scriptがやるが、ボタン割り当ては初期化する。
+        PublicStaticStatus.SwapABXY = PublicStaticStatus.SwapABXY;
+
         gameModeController.ChangeGameMode(GameModeController_ActionScene.GameMode.Action, true);
         actionModeChanger.ChangeActionMode(ActionModeChanger.ActionModeType.Neutral, ActionModeChanger.ActionModeType.Neutral);
         DebugFunction();
         //Chapterに相当するStageを有効化
-        switch (PublicStaticStatus.ClearedChapter)
-        {
-            case PublicStaticStatus.Chapter.ChapterA:
-                chapterAObj.SetActive(true);
-                break;
+        ActivateChapterArea();
 
-            case PublicStaticStatus.Chapter.ChapterB:
-                chapterBObj.SetActive(true);
-                break;
-
-            case PublicStaticStatus.Chapter.ChapterC:
-                chapterCObj.SetActive(true);
-                break;
-
-            default:
-                otherObj.SetActive(true);
-                break;
-        }
         foreach (StartObjectToPlace so in objects)
         {
             if (so.obj != null)
@@ -66,6 +54,25 @@ public class SceneInitializer_ActionScene : MonoBehaviour
         BGMManager_ActionScene.Instance.PlayBGM(BGM);
         SubBGMManager_ActionScene.Instance.PlayBGM(BGM2);
     }
+
+    private void ActivateChapterArea()
+    {
+        GameObject selectedArea = PublicStaticStatus.ClearedChapter switch
+        {
+            PublicStaticStatus.Chapter.ChapterA => chapterAObj,
+            PublicStaticStatus.Chapter.ChapterB => chapterBObj,
+            PublicStaticStatus.Chapter.ChapterC => chapterCObj,
+            _ => otherObj
+        };
+
+        foreach (Transform sibling in selectedArea.transform.parent)
+        {
+            if (sibling.gameObject != selectedArea && sibling.TryGetComponent<AreaInitializer>(out _))
+                sibling.gameObject.SetActive(false);
+        }
+        selectedArea.SetActive(true);
+    }
+
     public void SetStartObj(GameObject startObj)
     {
         StartObj = startObj;
@@ -79,7 +86,5 @@ public class SceneInitializer_ActionScene : MonoBehaviour
         {
             PublicStaticItem.ChikyuSkillItemList.Add(item);
         }
-
-
     }
 }

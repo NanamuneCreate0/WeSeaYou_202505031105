@@ -1,0 +1,587 @@
+fileFormatVersion: 2
+guid: a7f021e4e558e9345b551094e60744ae
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6257091092426874458
+    second: UI_SKILL_W_0
+  - first:
+      213: -5441902652979827227
+    second: UI_SKILL_W_1
+  - first:
+      213: 6985382114118111307
+    second: UI_SKILL_W_2
+  - first:
+      213: -2748902706602140744
+    second: UI_SKILL_W_3
+  - first:
+      213: 6596975209295489404
+    second: UI_SKILL_W_4
+  - first:
+      213: -1138115859885410675
+    second: UI_SKILL_W_5
+  - first:
+      213: 3479253105457864702
+    second: UI_SKILL_W_6
+  - first:
+      213: -6955701075327791307
+    second: UI_SKILL_W_7
+  - first:
+      213: -3525729262329576911
+    second: UI_SKILL_W_8
+  - first:
+      213: -1637636953787913218
+    second: UI_SKILL_W_9
+  - first:
+      213: 878008423369508307
+    second: UI_SKILL_W_10
+  - first:
+      213: 9173872944827339966
+    second: UI_SKILL_W_11
+  - first:
+      213: -4976197313064259278
+    second: UI_SKILL_W_12
+  - first:
+      213: 3087170411268269706
+    second: UI_SKILL_W_13
+  - first:
+      213: -808042678152546752
+    second: UI_SKILL_W_14
+  - first:
+      213: -2655841169227310723
+    second: UI_SKILL_W_15
+  - first:
+      213: -4805560158459191475
+    second: UI_SKILL_W_16
+  - first:
+      213: 6788556741964563435
+    second: UI_SKILL_W_17
+  - first:
+      213: -7904326531021615802
+    second: UI_SKILL_W_18
+  - first:
+      213: 8322192606122356463
+    second: UI_SKILL_W_19
+  - first:
+      213: 7240483321393493176
+    second: UI_SKILL_W_20
+  - first:
+      213: -7190512335855810338
+    second: UI_SKILL_W_21
+  - first:
+      213: 5122149455070769871
+    second: UI_SKILL_W_22
+  - first:
+      213: -2078347868773788698
+    second: UI_SKILL_W_23
+  - first:
+      213: 8711969216948068768
+    second: UI_SKILL_W_24
+  - first:
+      213: -1675115765578018152
+    second: UI_SKILL_W_25
+  - first:
+      213: 5619103550435321397
+    second: UI_SKILL_W_26
+  - first:
+      213: -9221082327662887049
+    second: UI_SKILL_W_27
+  - first:
+      213: -4501614318242297472
+    second: UI_SKILL_W_28
+  - first:
+      213: -6687499941930325510
+    second: UI_SKILL_W_29
+  - first:
+      213: -5350233247032700670
+    second: UI_SKILL_W_30
+  - first:
+      213: 3262135410003654311
+    second: UI_SKILL_W_31
+  - first:
+      213: -5251567995913049452
+    second: UI_SKILL_W_32
+  - first:
+      213: 5298611271839300160
+    second: UI_SKILL_W_33
+  - first:
+      213: -5774930302035415454
+    second: UI_SKILL_W_34
+  - first:
+      213: -6914414134247575568
+    second: UI_SKILL_W_35
+  - first:
+      213: -1506854596591562164
+    second: UI_SKILL_W_36
+  - first:
+      213: -3819542799504678649
+    second: UI_SKILL_W_37
+  - first:
+      213: 8058067793640798615
+    second: UI_SKILL_W_38
+  - first:
+      213: -1656740061995796644
+    second: UI_SKILL_W_39
+  - first:
+      213: 981747746003726348
+    second: UI_SKILL_W_40
+  - first:
+      213: -1049760391807457180
+    second: UI_SKILL_W_41
+  - first:
+      213: -4102345557019015383
+    second: UI_SKILL_W_42
+  - first:
+      213: 7551491201893908560
+    second: UI_SKILL_W_43
+  - first:
+      213: 5597393384518053471
+    second: UI_SKILL_W_44
+  - first:
+      213: -5913948279296777250
+    second: UI_SKILL_W_45
+  - first:
+      213: -1551138946534120515
+    second: UI_SKILL_W_46
+  - first:
+      213: -807780553643749183
+    second: UI_SKILL_W_47
+  - first:
+      213: -5586996201244640391
+    second: UI_SKILL_W_48
+  - first:
+      213: -5528306736321004437
+    second: UI_SKILL_W_49
+  - first:
+      213: -7410982677707498085
+    second: UI_SKILL_W_50
+  - first:
+      213: 7840926977360251246
+    second: UI_SKILL_W_51
+  - first:
+      213: -4374382763113535518
+    second: UI_SKILL_W_52
+  - first:
+      213: 5497177412380525802
+    second: UI_SKILL_W_53
+  - first:
+      213: -5262166788099626203
+    second: UI_SKILL_W_54
+  - first:
+      213: 8545131095029302296
+    second: UI_SKILL_W_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI_SKILL_W_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e5d537237a5d650800000000000000
+      internalID: 6257091092426874458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_SKILL_W_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eda1ea9e5a7a74b0800000000000000
+      internalID: -5441902652979827227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_SKILL_W_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b40906cc50011f060800000000000000
+      internalID: 6985382114118111307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_SKILL_W_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 64
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb9eda7d8fe9d9d0800000000000000
+      internalID: -2748902706602140744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_SKILL_W_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c79ad16200a2d8b50800000000000000
+      internalID: 6596975209295489404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_SKILL_W_5
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d86ba4ac7a99430f0800000000000000
+      internalID: -1138115859885410675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_SKILL_W_6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 32
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eff9d7af34ac84030800000000000000
+      internalID: 3479253105457864702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_SKILL_W_7
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 32
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53fc84199b2687f90800000000000000
+      internalID: -6955701075327791307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_SKILL_W_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13245a08ae7121fc0800000000000000
+      internalID: -3525729262329576911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_SKILL_W_9
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb2b6afdd1f549e0800000000000000
+      internalID: -1637636953787913218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_SKILL_W_10
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d58db852005f2c00800000000000000
+      internalID: 878008423369508307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_SKILL_W_11
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4100b86d4205f70800000000000000
+      internalID: 9173872944827339966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0061f999e91deb14a9fe11c010bf127d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      UI_SKILL_W_0: 6257091092426874458
+      UI_SKILL_W_1: -5441902652979827227
+      UI_SKILL_W_10: 878008423369508307
+      UI_SKILL_W_11: 9173872944827339966
+      UI_SKILL_W_2: 6985382114118111307
+      UI_SKILL_W_3: -2748902706602140744
+      UI_SKILL_W_4: 6596975209295489404
+      UI_SKILL_W_5: -1138115859885410675
+      UI_SKILL_W_6: 3479253105457864702
+      UI_SKILL_W_7: -6955701075327791307
+      UI_SKILL_W_8: -3525729262329576911
+      UI_SKILL_W_9: -1637636953787913218
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

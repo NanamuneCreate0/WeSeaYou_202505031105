@@ -5,6 +5,7 @@ public class DestroyActivator : MonoBehaviour
     [SerializeField] private MonoBehaviour activatableMonoBehaviour;
 
     private IActivatable _target;
+    private bool notified;
 
     private void Awake()
     {
@@ -16,8 +17,19 @@ public class DestroyActivator : MonoBehaviour
         }
     }
 
-    private void OnDestroy()
+    // Only gameplay destruction should trigger linked objects. Scene unload must stay silent.
+    public static void DestroyInGame(GameObject source)
     {
+        foreach (var activator in source.GetComponents<DestroyActivator>())
+            activator.NotifyDestroyed();
+
+        Destroy(source);
+    }
+
+    private void NotifyDestroyed()
+    {
+        if (notified) return;
+        notified = true;
         _target?.Activate();
     }
 }

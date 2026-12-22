@@ -16,6 +16,7 @@ MonoBehaviour:
   bombHitboxPrefab2: {fileID: 4931762435143190446, guid: c998b527cdd014042a7ff5798be04eec, type: 3}
   operableObjViewPrefab: {fileID: 7484785666829772145, guid: 51e32770ead1e3e44840ea31c7702158, type: 3}
   landingSE: {fileID: 8300000, guid: ffa4bf559b6066e4fbb90aa17bcee58b, type: 3}
+  puzzleSolvedSE: {fileID: 8300000, guid: 444702db3f3e46118067e7f691c49ef3, type: 3}
   heavyLandingSE: {fileID: 8300000, guid: 734b38f67055ae545b66dfcfe0722a2e, type: 3}
   bombSE: {fileID: 8300000, guid: 9480b4dd4bb96f94eacc7bf64df4d4e9, type: 3}
   getSE: {fileID: 8300000, guid: e2a431b9cb7a62e4082de7e93ce6d325, type: 3}

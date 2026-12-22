@@ -2,17 +2,22 @@ using UnityEngine;
 
 public class BombBreakable : MonoBehaviour, IBombTarget
 {
+    private bool exploded;
+
     public void OnBombHit()
     {
-        OnExplod();
-        Destroy(gameObject);
+        if (exploded) return;
+        exploded = true;
+        Explode(gameObject);
     }
-    private void OnExplod()
+
+    public static void Explode(GameObject source)
     {
         SEManager_Nana.Instance.PlaySE(GameAssetManager.Instance.GameAssets.bombSE);
         Instantiate(
             GameAssetManager.Instance.GameAssets.bombHitboxPrefab2,
-            transform.position,
+            source.transform.position,
             Quaternion.identity);
+        DestroyActivator.DestroyInGame(source);
     }
 }

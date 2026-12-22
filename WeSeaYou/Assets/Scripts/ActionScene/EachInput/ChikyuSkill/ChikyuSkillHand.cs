@@ -62,20 +62,62 @@ public class ChikyuSkillHand : MonoBehaviour
 
     private void OnEnable()
     {
-        InputManager.Instance.actions.Player.Decide.started += OnDecideStarted;
-        InputManager.Instance.actions.Player.SkillSelectRight.started += OnMoveRight;
-        InputManager.Instance.actions.Player.SkillSelectLeft.started += OnMoveLeft;
+        PublicStaticStatus.ChangeKeyConfig += OnChangeKeyConfig;
+        SubscribeInputEvents();
     }
 
     private void OnDisable()
     {
+        PublicStaticStatus.ChangeKeyConfig -= OnChangeKeyConfig;
+        UnsubscribeInputEvents();
+    }
+    private void OnChangeKeyConfig()
+    {
+        UnsubscribeInputEvents();
+        SubscribeInputEvents();
+    }
+    private bool closing;
+
+    private void OnSkillExit(InputAction.CallbackContext ctx)
+    {
+        if (closing || actionModeChanger.ActionMode != ActionModeChanger.ActionModeType.ChikyuSkill) return;
+        closing = true;
+        MyChikyuSkillTable.PressCancel();
+    }
+
+    private void SubscribeInputEvents()
+    {
+        var player = InputManager.Instance.actions.Player;
+        var exit = PublicStaticStatus.SkillRoutine_Config ? player.SkillRoutine : player.ChikyuSkill;
+        exit.started += OnSkillExit;
+        if (PublicStaticStatus.EasyChikyuSkill_Config)
+        {
+            InputManager.Instance.actions.Player.Decide.started += OnDecideStarted;
+            InputManager.Instance.actions.Player.Move.started += OnMove;
+            InputManager.Instance.actions.Player.SkillSelectRight.started += OnMoveRight;
+            InputManager.Instance.actions.Player.SkillSelectLeft.started += OnMoveLeft;
+        }
+        else
+        {
+            InputManager.Instance.actions.Player.Decide.started += OnDecideStarted;
+            InputManager.Instance.actions.Player.SkillSelectRight.started += OnMoveRight;
+            InputManager.Instance.actions.Player.SkillSelectLeft.started += OnMoveLeft;
+        }
+    }
+
+    private void UnsubscribeInputEvents()
+    {
+        InputManager.Instance.actions.Player.ChikyuSkill.started -= OnSkillExit;
+        InputManager.Instance.actions.Player.SkillRoutine.started -= OnSkillExit;
         InputManager.Instance.actions.Player.Decide.started -= OnDecideStarted;
+        InputManager.Instance.actions.Player.Move.started -= OnMove;
         InputManager.Instance.actions.Player.SkillSelectRight.started -= OnMoveRight;
         InputManager.Instance.actions.Player.SkillSelectLeft.started -= OnMoveLeft;
     }
 
     public void ActivationStart()
     {
+        closing = false;
         //HandDisplayCell関連
         for (int i = 0; i < 5; i++)
         {
@@ -115,10 +157,27 @@ public class ChikyuSkillHand : MonoBehaviour
         }
 
     }
+    public void ActivationEnd()
+    {
+        // HandDisplayCell関連
+        int removeCount = transform.childCount - 5;
+
+        for (int i = 0; i < removeCount; i++)
+        {
+            GameObject go = transform.GetChild(i).gameObject;
+
+            HandDisplayCells.Remove(go);
+            Destroy(go);
+        }
+        //「動く」ということ、をキャンセルする処理の略
+        moveTimer = 0;
+    }
     private void OnDecideStarted(InputAction.CallbackContext ctx)
     {
         if (direction == Direction.None)
         {
+            if (closing) return;
+            MyChikyuSkillTable.PressDecide();
             int num = WrapIndex(HilightStart + 2, HandItems.Count);
             if (HandItems[num] != null && HandItemsBool[num])
             {
@@ -129,17 +188,32 @@ public class ChikyuSkillHand : MonoBehaviour
             else
             {
                 SEManager_Nana.Instance.PlaySE(GameAssetManager.Instance.GameAssets.decideSE);
+                closing = true;
                 MyChikyuSkillTable.CatchSubmitDone();
                 //gaugeActive = true;//長押しの場合//
             }
         }
     }
+    private void OnMove(InputAction.CallbackContext ctx)
+    {
+        float moveX = ctx.ReadValue<Vector2>().x;
 
+        if (moveX > 0)
+        {
+            OnMoveRight(ctx);
+        }
+        else if (moveX < 0)
+        {
+            OnMoveLeft(ctx);
+        }
+    }
     private void OnMoveRight(InputAction.CallbackContext ctx)
     {
         if (direction == Direction.None)
         {
             //動く用意とHandDisplayCell関連
+            if (closing) return;
+            MyChikyuSkillTable.PressMove(ctx, true);
             direction = Direction.Left;
             GameObject go = Instantiate(HandDisplayCell, transform);
             HandDisplayCells.Add(go);
@@ -158,6 +232,8 @@ public class ChikyuSkillHand : MonoBehaviour
         if (direction == Direction.None)
         {
             //動く用意
+            if (closing) return;
+            MyChikyuSkillTable.PressMove(ctx, false);
             direction = Direction.Right;
             GameObject go = Instantiate(HandDisplayCell, transform);
             HandDisplayCells.Insert(0, go);//この二つ
@@ -289,6 +365,7 @@ public class ChikyuSkillHand : MonoBehaviour
     {
         HandItemsBool[num] = false;
         MyChikyuSkillTable.CatchSubmitItem(item);
+        closing = MyChikyuSkillTable.TableItems.Count >= 3;
     }
 
     private int WrapIndex(int index, int count)
