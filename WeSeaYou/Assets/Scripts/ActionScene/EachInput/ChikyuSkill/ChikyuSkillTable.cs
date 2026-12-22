@@ -55,7 +55,7 @@ public class ChikyuSkillTable : MonoBehaviour
         bool pulse = (Time.time - hintStart) % 1.5f >= 1f;
         decide.overrideSprite = pulse || pressed == decide || player.Decide.IsPressed()
             ? (decide.sprite == circle ? circlePressed : crossPressed) : null;
-        cancel.overrideSprite = pulse || pressed == cancel || exit.IsPressed()
+        cancel.overrideSprite = pressed == cancel || exit.IsPressed()
             ? (cancel.sprite == triangle ? trianglePressed : squarePressed) : null;
     }
 

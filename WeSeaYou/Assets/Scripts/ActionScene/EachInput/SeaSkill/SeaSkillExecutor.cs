@@ -132,6 +132,7 @@ public class SeaSkillExecutor : MonoBehaviour
     }
 
     public Collider2D CurrentTarget => target;
+    public BoxCollider2D PlayerBody => _player.GetComponentInChildren<BoxCollider2D>();
 
     // The button hints and selection must resolve ties in the same order.
     public Collider2D GetNeighbor(bool right)

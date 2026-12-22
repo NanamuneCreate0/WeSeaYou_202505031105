@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
@@ -14,6 +14,31 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
     private InputAction cancelAction;
 
     private float hintStart;
+
+    private void Awake()
+    {
+        easy.transform.Find("Move").gameObject.SetActive(false);
+        advanced.transform.Find("Move").gameObject.SetActive(false);
+        foreach (var key in new[] { leftPad, rightPad, downPad, leftR, rightR, downR })
+            key.rectTransform.anchoredPosition = Vector2.zero;
+    }
+
+    public void PlaceCancel(Vector2 feet)
+    {
+        ((RectTransform)cancel.transform.parent).anchoredPosition = feet + Vector2.down * 48f;
+    }
+
+    public void PlaceKeys(Vector2? center)
+    {
+        bool simple = PublicStaticStatus.EasyUtyuSkill_Config;
+        easy.SetActive(center.HasValue && simple);
+        advanced.SetActive(center.HasValue && !simple);
+        if (center.HasValue)
+        {
+            var group = (RectTransform)(simple ? easy : advanced).transform;
+            group.anchoredPosition = center.Value;
+        }
+    }
 
     private void OnEnable()
     {
