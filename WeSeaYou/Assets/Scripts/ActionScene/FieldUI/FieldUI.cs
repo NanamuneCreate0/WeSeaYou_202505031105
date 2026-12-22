@@ -79,9 +79,10 @@ public sealed class FieldUI : MonoBehaviour
         active = next;
         skillStart = Time.time;
         // Neutral keeps the last appearance, like ChikyuUtyuSwitcher.
-        if (next != Mode.Neutral)
+        bool nextMare = next == Mode.ChikyuSkill;
+        if (next != Mode.Neutral && nextMare != mare)
         {
-            mare = next == Mode.ChikyuSkill;
+            mare = nextMare;
             nameStart = Time.time;
         }
         Refresh();

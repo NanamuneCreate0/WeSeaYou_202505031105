@@ -238,6 +238,9 @@ public class SeaSkillExecutor : MonoBehaviour
             out Vector2 point);
         if (!IsGrounding)
         {
+            if (isCharging)
+                target.transform.parent.GetComponentInChildren<OperableObj>().UpdateSize(0);
+            chargeLevel = 0;
             isCharging = false;
             chargeTime = 0f;
             return;
@@ -258,23 +261,8 @@ public class SeaSkillExecutor : MonoBehaviour
         {
             chargeTime += Time.deltaTime;
 
-            if (chargeTime >= level2Time)
-            {
-                chargeLevel = 2;
-                /////////////色を変える赤
-                target.transform.parent.GetComponentInChildren<OperableObj>().UpdateColor(new Color(1f, 0f, 0f, 0.3f));
-            }
-            else if (chargeTime >= level1Time)
-            {
-                chargeLevel = 1;
-                /////////////色を変える黄色
-                target.transform.parent.GetComponentInChildren<OperableObj>().UpdateColor(new Color(1f, 1f, 1f, 0.3f));
-            }
-            else
-            {
-                chargeLevel = 0;
-                target.transform.parent.GetComponentInChildren<OperableObj>().UpdateSize(true);
-            }
+            chargeLevel = chargeTime >= level2Time ? 2 : chargeTime >= level1Time ? 1 : 0;
+            target.transform.parent.GetComponentInChildren<OperableObj>().UpdateSize(chargeLevel + 1);
         }
 
         // 離した
@@ -292,8 +280,7 @@ public class SeaSkillExecutor : MonoBehaviour
             chargeTime = 0f;
             chargeLevel = 0;
             /////////////色を変える元の色
-            target.transform.parent.GetComponentInChildren<OperableObj>().UpdateColor();
-            target.transform.parent.GetComponentInChildren<OperableObj>().UpdateSize(false);
+            target.transform.parent.GetComponentInChildren<OperableObj>().UpdateSize(0);
             (target.transform.parent != null ? target.transform.parent.GetComponentInChildren<Rigidbody2D>() : target.GetComponent<Rigidbody2D>())
                 .AddForce(Vector2.up * jumpForce* (target.transform.parent != null ? target.transform.parent.GetComponentInChildren<Rigidbody2D>() : target.GetComponent<Rigidbody2D>()).mass, ForceMode2D.Impulse);
 

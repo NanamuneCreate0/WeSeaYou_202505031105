@@ -32,7 +32,7 @@ public class ChikyuSkillTable : MonoBehaviour
     {
         if (ctx.action != InputManager.Instance.actions.Player.Move)
             Press(right ? rightShoulder : leftShoulder, right ? rightShoulderPressed : leftShoulderPressed);
-        else if (ctx.control.name != "leftStick")
+        else
             Press(right ? rightPad : leftPad, right ? rightPadPressed : leftPadPressed);
     }
 

@@ -45,7 +45,7 @@ public class OperableObj : MonoBehaviour, IOperable//SeaSkillExcuterÇÃèÛë‘ÇéÛÇØ
         _isCandidate = isCandidate;
 
         UpdateColor();
-        UpdateSize(false);
+        UpdateSize(0);
     }
 
     public void OnTargetStateChanged(Collider2D target, bool isTarget)
@@ -56,7 +56,7 @@ public class OperableObj : MonoBehaviour, IOperable//SeaSkillExcuterÇÃèÛë‘ÇéÛÇØ
         _isTarget = isTarget;
 
         UpdateColor();
-        UpdateSize(false);
+        UpdateSize(0);
     }
 
     private GameObject _operableObjView;
@@ -98,23 +98,15 @@ public class OperableObj : MonoBehaviour, IOperable//SeaSkillExcuterÇÃèÛë‘ÇéÛÇØ
 
         view.ReflectUpdateColor(displayColor);
     }
-    public void UpdateSize(bool isShrink)
+    public void UpdateSize(int steps)
     {
-        float height = _collider.bounds.size.y;
+        var scale = new Vector3(1f + 0.025f * steps, 1f - 0.1f * steps, 1f);
+        var previous = transform.localScale;
+        if (previous == scale) return;
 
-        if (isShrink)
-        {
-            transform.localScale = new Vector3(1.05f, 0.8f, 1);
-        }
-        else
-        {
-            transform.localScale = Vector3.one;
-        }
-
-        float newHeight = _collider.bounds.size.y*transform.localScale.y;
-
-        transform.position -= Vector3.up * (height - newHeight) * 0.5f;
-        Debug.Log(Vector3.up * (height - newHeight) * 0.5f);
+        // Keep the collider bottom on the ground as the block compresses and expands.
+        float bottomOffset = _collider.bounds.min.y - transform.position.y;
+        transform.localScale = scale;
+        transform.position += Vector3.up * (bottomOffset * (1f - scale.y / previous.y));
     }
-
 }

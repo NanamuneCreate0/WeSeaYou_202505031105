@@ -97,7 +97,9 @@ public class KeyConfigReflector_TV : MonoBehaviour
             2 => PublicStaticStatus.SkillRoutine_Config ? !odd : odd,
             4 => index < 6 && odd,
             6 => index >= 3 || odd,
-            _ => odd
+            // TV08 and TV09 animate the demonstration, but the button stays released.
+            8 or 9 => false,
+            _ => false
         };
         button.sprite = icons[pressed ? 1 : 0];
         button.enabled = true;

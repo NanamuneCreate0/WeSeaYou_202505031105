@@ -80,8 +80,6 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
         bool simple = PublicStaticStatus.EasyUtyuSkill_Config;
         var action = simple ? player.Move : player.SeaSkillMove;
         Vector2 input = action.ReadValue<Vector2>();
-        if (simple && action.activeControl?.name == "leftStick")
-            input = Vector2.zero;
 
         bool showPress = cancelAction.IsPressed() || (Time.time - hintStart) % 1.5f >= 1f;
         cancel.overrideSprite = showPress ? (cancel.sprite == triangle ? trianglePressed : squarePressed) : null;
