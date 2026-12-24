@@ -224,7 +224,7 @@ public class SeaSkillExecutor : MonoBehaviour
     private void HandleJump()
     {
         Vector2 input = Vector2.zero;
-        if(PublicStaticStatus.EasyUtyuSkill_Config)
+        if(PublicStaticStatus.UseEasyUtyuSkill)
         {
             input = InputManager.Instance.actions.Player.Move.ReadValue<Vector2>();
         }
@@ -247,7 +247,8 @@ public class SeaSkillExecutor : MonoBehaviour
         }
         //else { Debug.Log("land"); }
 
-        bool downInput = input.y < -0.5f;
+        bool downInput = input.y < -0.5f ||
+            (PublicStaticStatus.IsKeyboardControl && InputManager.Instance.actions.Player.Jump.IsPressed());
 
         // ‰Ÿ‚µŽn‚ß
         if (downInput && !isCharging)
@@ -295,7 +296,7 @@ public class SeaSkillExecutor : MonoBehaviour
         if (rb == null) { return; }
 
         Vector2 input = Vector2.zero;
-        if (PublicStaticStatus.EasyUtyuSkill_Config)
+        if (PublicStaticStatus.UseEasyUtyuSkill)
         {
             input = InputManager.Instance.actions.Player.Move.ReadValue<Vector2>();
         }

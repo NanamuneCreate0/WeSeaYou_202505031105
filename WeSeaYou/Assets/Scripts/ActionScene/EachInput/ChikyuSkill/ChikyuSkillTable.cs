@@ -96,7 +96,7 @@ public class ChikyuSkillTable : MonoBehaviour
         var keys = GetHintKeys();
         decide.sprite = keys.decideIsCircle ? circle : cross;
         cancel.sprite = keys.cancelIsTriangle ? triangle : square;
-        easyControls.SetActive(PublicStaticStatus.EasyChikyuSkill_Config);
+        easyControls.SetActive(PublicStaticStatus.UseEasyChikyuSkill);
     }
 
     public void ActivationStart()

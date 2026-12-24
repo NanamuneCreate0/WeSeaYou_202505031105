@@ -5,7 +5,8 @@ public class InputManager : MonoBehaviour
 {
     public static InputManager Instance;
 
-    public PlayerInputActions actions;
+    private PlayerInputActions defaultActions;
+    public PlayerInputActions actions => Nana2Controls.Actions ?? defaultActions;
 
     void Awake()
     {
@@ -18,7 +19,7 @@ public class InputManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        actions = new PlayerInputActions();
+        defaultActions = new PlayerInputActions();
     }
 
     //—á

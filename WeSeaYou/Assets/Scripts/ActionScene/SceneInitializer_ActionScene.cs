@@ -2,6 +2,8 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 
+// Install scene bindings before gameplay components subscribe in OnEnable.
+[DefaultExecutionOrder(-2)]
 public class SceneInitializer_ActionScene : MonoBehaviour
 {
     [System.Serializable]
@@ -29,6 +31,12 @@ public class SceneInitializer_ActionScene : MonoBehaviour
 
     [SerializeField] private GameModeController_ActionScene gameModeController;
     [SerializeField] private ActionModeChanger actionModeChanger;
+    private void Awake()
+    {
+        if (gameObject.scene.name == "ActionScene_Nana2")
+            gameObject.AddComponent<Nana2Controls>().Initialize(actionModeChanger);
+    }
+
     void Start()
     {
         Application.targetFrameRate = 60;

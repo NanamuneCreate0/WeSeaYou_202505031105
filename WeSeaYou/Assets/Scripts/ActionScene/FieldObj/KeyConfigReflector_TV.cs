@@ -66,8 +66,8 @@ public class KeyConfigReflector_TV : MonoBehaviour
 
     private void ApplyKeyConfig()
     {
-        bool routine = PublicStaticStatus.SkillRoutine_Config;
-        bool simple = PublicStaticStatus.EasyUtyuSkill_Config;
+        bool routine = PublicStaticStatus.UseSkillRoutine;
+        bool simple = PublicStaticStatus.UseEasyUtyuSkill;
         bool swap = PublicStaticStatus.SwapABXY;
         if (tvNumber == 2 || tvNumber == 3)
         {
@@ -124,7 +124,7 @@ public class KeyConfigReflector_TV : MonoBehaviour
         bool pressed = tvNumber switch
         {
             1 => !odd,
-            2 => PublicStaticStatus.SkillRoutine_Config ? !odd : odd,
+            2 => PublicStaticStatus.UseSkillRoutine ? !odd : odd,
             4 => index < 6 && odd,
             6 => index < 4 && odd,
             // TV08 and TV09 animate the demonstration, but the button stays released.

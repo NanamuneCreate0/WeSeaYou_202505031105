@@ -72,13 +72,14 @@ public class ChikyuWalk : MonoBehaviour//////ChikyuÇ∆èëÇ¢ÇƒÇÈÇØÇ«ÅAé¿ç€Ç…ÇÕÇ«Ç¡Ç
     }
     private void SubscribeInputEvents()
     {
-        if (PublicStaticStatus.EasyChikyuSkill_Config && actionModeChanger.ActionMode == ActionModeChanger.ActionModeType.ChikyuSkill)
+        if (PublicStaticStatus.UseEasyChikyuSkill && actionModeChanger.ActionMode == ActionModeChanger.ActionModeType.ChikyuSkill)
         {
             inputX = 0;
         }
-        else if (PublicStaticStatus.EasyUtyuSkill_Config && actionModeChanger.ActionMode == ActionModeChanger.ActionModeType.UtyuSkill)
+        else if (PublicStaticStatus.UseEasyUtyuSkill && actionModeChanger.ActionMode == ActionModeChanger.ActionModeType.UtyuSkill)
         {
-            InputManager.Instance.actions.Player.Jump.performed += OnJump;
+            if (!PublicStaticStatus.IsKeyboardControl)
+                InputManager.Instance.actions.Player.Jump.performed += OnJump;
             inputX = 0;
         }
         else

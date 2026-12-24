@@ -38,7 +38,7 @@ public class ActionModeChanger : MonoBehaviour
     }
     private void SubscribeInputEvents()
     {
-        if(PublicStaticStatus.SkillRoutine_Config)
+        if(PublicStaticStatus.UseSkillRoutine)
         {
             InputManager.Instance.actions.Player.SkillRoutine.started += RoutineSkill;
         }

@@ -57,6 +57,19 @@ public static class PublicStaticStatus
     //キーコンフィグ
     public static event Action ChangeKeyConfig;
 
+    public static bool IsKeyboardControl { get; private set; }
+    internal static void SetKeyboardControl(bool keyboard)
+    {
+        if (keyboard == IsKeyboardControl) return;
+        IsKeyboardControl = keyboard;
+        ChangeKeyConfig?.Invoke();
+    }
+
+    // Config editors always read/write the stored controller preferences.
+    public static bool UseSkillRoutine => !IsKeyboardControl && SkillRoutine_Config;
+    public static bool UseEasyChikyuSkill => !IsKeyboardControl && EasyChikyuSkill_Config;
+    public static bool UseEasyUtyuSkill => IsKeyboardControl || EasyUtyuSkill_Config;
+
     private static bool skillRoutine_Config = false;
     public static bool SkillRoutine_Config
     {

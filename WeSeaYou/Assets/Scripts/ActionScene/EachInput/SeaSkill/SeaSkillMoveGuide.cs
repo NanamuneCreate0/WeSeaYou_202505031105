@@ -30,7 +30,7 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
 
     public void PlaceKeys(Vector2? center)
     {
-        bool simple = PublicStaticStatus.EasyUtyuSkill_Config;
+        bool simple = PublicStaticStatus.UseEasyUtyuSkill;
         easy.SetActive(center.HasValue && simple);
         advanced.SetActive(center.HasValue && !simple);
         if (center.HasValue)
@@ -56,13 +56,13 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
 
     private void Refresh()
     {
-        bool simple = PublicStaticStatus.EasyUtyuSkill_Config;
+        bool simple = PublicStaticStatus.UseEasyUtyuSkill;
         easy.SetActive(simple);
         advanced.SetActive(!simple);
 
         var player = InputManager.Instance.actions.Player;
         if (cancelAction != null) cancelAction.started -= PressCancel;
-        cancelAction = PublicStaticStatus.SkillRoutine_Config ? player.SkillRoutine : player.SeaSkill;
+        cancelAction = PublicStaticStatus.UseSkillRoutine ? player.SkillRoutine : player.SeaSkill;
         cancelAction.started += PressCancel;
         cancel.sprite = cancelAction.bindings[0].effectivePath == "<Gamepad>/buttonNorth" ? triangle : square;
         hintStart = Time.time;
@@ -77,7 +77,7 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
     private void Update()
     {
         var player = InputManager.Instance.actions.Player;
-        bool simple = PublicStaticStatus.EasyUtyuSkill_Config;
+        bool simple = PublicStaticStatus.UseEasyUtyuSkill;
         var action = simple ? player.Move : player.SeaSkillMove;
         Vector2 input = action.ReadValue<Vector2>();
 
