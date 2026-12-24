@@ -85,11 +85,18 @@ public class ChikyuSkillHand : MonoBehaviour
         MyChikyuSkillTable.PressCancel();
     }
 
+    internal static InputAction CancelAction
+    {
+        get
+        {
+            var player = InputManager.Instance.actions.Player;
+            return PublicStaticStatus.SkillRoutine_Config ? player.SkillRoutine : player.ChikyuSkill;
+        }
+    }
+
     private void SubscribeInputEvents()
     {
-        var player = InputManager.Instance.actions.Player;
-        var exit = PublicStaticStatus.SkillRoutine_Config ? player.SkillRoutine : player.ChikyuSkill;
-        exit.started += OnSkillExit;
+        CancelAction.started += OnSkillExit;
         if (PublicStaticStatus.EasyChikyuSkill_Config)
         {
             InputManager.Instance.actions.Player.Decide.started += OnDecideStarted;
