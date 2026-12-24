@@ -17,6 +17,7 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
     [SerializeField] private TMP_Text _nameText;
     [SerializeField] private GameObject[] _nameTextPanels;
     [SerializeField] private GameObject[] _namePanels;
+    [SerializeField] private GameObject _waitScenarioKeyUI;
 
     [Header("表示速度")]
     [SerializeField] private float charDelay = 0.05f;
@@ -93,12 +94,14 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
             // 1回目のクリック: 全文表示にするだけ
             _messageText.maxVisibleCharacters = _messageText.textInfo.characterCount;
             IsTyping = false;
+            _waitScenarioKeyUI.SetActive(true);
             return;
         }
 
         // 2回目のクリック: TEXTコマンドの完了時刻
         if (_onComplete != null)
         {
+            _waitScenarioKeyUI.SetActive(false);
             var cb = _onComplete;
             _onComplete = null;   // 先にnull(二重発火ガード)
             OnTextAdvanced?.Invoke();
@@ -124,6 +127,7 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
             yield return new WaitForSeconds(delay);
         }
 
+        _waitScenarioKeyUI.SetActive(true);
         IsTyping = false;
     }
 
