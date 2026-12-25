@@ -79,9 +79,10 @@ public sealed class FieldUI : MonoBehaviour
         active = next;
         skillStart = Time.time;
         // Neutral keeps the last appearance, like ChikyuUtyuSwitcher.
-        if (next != Mode.Neutral)
+        bool nextMare = next == Mode.ChikyuSkill;
+        if (next != Mode.Neutral && nextMare != mare)
         {
-            mare = next == Mode.ChikyuSkill;
+            mare = nextMare;
             nameStart = Time.time;
         }
         Refresh();
@@ -115,7 +116,7 @@ public sealed class FieldUI : MonoBehaviour
 
     private void Layout()
     {
-        bool routine = PublicStaticStatus.SkillRoutine_Config;
+        bool routine = PublicStaticStatus.UseSkillRoutine;
         combined.enabled = routineButton.enabled = routine;
         chikyu.enabled = chikyuButton.enabled = !routine;
         sea.enabled = seaButton.enabled = !routine;

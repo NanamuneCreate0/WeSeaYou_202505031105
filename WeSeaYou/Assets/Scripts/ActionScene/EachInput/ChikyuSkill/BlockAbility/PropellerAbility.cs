@@ -25,7 +25,7 @@ public class PropellerAbility : MonoBehaviour
     {
         //‰º“ü—Í‚È‚çreturn
         Vector2 input = Vector2.zero;
-        if (PublicStaticStatus.EasyUtyuSkill_Config)
+        if (PublicStaticStatus.UseEasyUtyuSkill)
         {
             input = InputManager.Instance.actions.Player.Move.ReadValue<Vector2>();
         }

@@ -32,7 +32,7 @@ public class ChikyuSkillTable : MonoBehaviour
     {
         if (ctx.action != InputManager.Instance.actions.Player.Move)
             Press(right ? rightShoulder : leftShoulder, right ? rightShoulderPressed : leftShoulderPressed);
-        else if (ctx.control.name != "leftStick")
+        else
             Press(right ? rightPad : leftPad, right ? rightPadPressed : leftPadPressed);
     }
 
@@ -51,7 +51,7 @@ public class ChikyuSkillTable : MonoBehaviour
         if (!decide || !cancel) return;
 
         var player = InputManager.Instance.actions.Player;
-        var exit = PublicStaticStatus.SkillRoutine_Config ? player.SkillRoutine : player.ChikyuSkill;
+        var exit = ChikyuSkillHand.CancelAction;
         bool pulse = (Time.time - hintStart) % 1.5f >= 1f;
         decide.overrideSprite = pulse || pressed == decide || player.Decide.IsPressed()
             ? (decide.sprite == circle ? circlePressed : crossPressed) : null;
@@ -80,17 +80,23 @@ public class ChikyuSkillTable : MonoBehaviour
         PublicStaticStatus.ChangeKeyConfig -= RefreshControls;
     }
 
+    internal static (bool decideIsCircle, bool cancelIsTriangle) GetHintKeys()
+    {
+        var player = InputManager.Instance.actions.Player;
+        var exit = ChikyuSkillHand.CancelAction;
+        return (player.Decide.bindings[0].effectivePath == "<Gamepad>/buttonEast",
+                exit.bindings[0].effectivePath == "<Gamepad>/buttonNorth");
+    }
+
     private void RefreshControls()
     {
         if (!decide) return;
         ResetButton();
         hintStart = Time.time;
-        var binding = InputManager.Instance.actions.Player.Decide.bindings[0];
-        decide.sprite = binding.effectivePath == "<Gamepad>/buttonEast" ? circle : cross;
-        var player = InputManager.Instance.actions.Player;
-        var exit = PublicStaticStatus.SkillRoutine_Config ? player.SkillRoutine : player.ChikyuSkill;
-        cancel.sprite = exit.bindings[0].effectivePath == "<Gamepad>/buttonNorth" ? triangle : square;
-        easyControls.SetActive(PublicStaticStatus.EasyChikyuSkill_Config);
+        var keys = GetHintKeys();
+        decide.sprite = keys.decideIsCircle ? circle : cross;
+        cancel.sprite = keys.cancelIsTriangle ? triangle : square;
+        easyControls.SetActive(PublicStaticStatus.UseEasyChikyuSkill);
     }
 
     public void ActivationStart()

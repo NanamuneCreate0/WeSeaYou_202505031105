@@ -19,7 +19,7 @@ public class ConfirmPrompt : MonoBehaviour
         // Keep the text-only prompt in scenes without button sprites.
         if (cross?.Length == 2 && circle?.Length == 2)
         {
-            const float gap = 2f;
+            promptText.text = string.Empty;
             promptText.rectTransform.localScale *= 0.9f;
             icon = new GameObject("DecideButton", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
             icon.gameObject.layer = promptText.gameObject.layer;
@@ -28,10 +28,7 @@ public class ConfirmPrompt : MonoBehaviour
             rect.SetParent(promptText.transform, false);
             icon.sprite = cross[0];
             icon.SetNativeSize();
-            float size = rect.rect.width;
-            float width = promptText.GetPreferredValues(promptText.text).x;
-            promptText.margin = new Vector4(size + gap, 0, 0, 0);
-            rect.anchoredPosition = new Vector2(-Mathf.Round((width + gap) / 2f), 0);
+            rect.anchoredPosition = Vector2.zero;
         }
         SetVisible(false);
     }
@@ -64,7 +61,7 @@ public class ConfirmPrompt : MonoBehaviour
         var camera = Camera.main;
         if (!camera) return;
         var center = targetSprite ? targetSprite.bounds.center : target.transform.position;
-        var screen = camera.WorldToScreenPoint(center);
+        var screen = camera.WorldToScreenPoint(center + Vector3.up);
         var rect = promptText.rectTransform;
         var canvas = promptText.canvas;
         var uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
@@ -75,7 +72,7 @@ public class ConfirmPrompt : MonoBehaviour
             return;
         }
 
-        rect.localPosition = point + Vector2.up * 24f;
+        rect.localPosition = point;
         SetVisible(true);
         UpdateIcon();
     }

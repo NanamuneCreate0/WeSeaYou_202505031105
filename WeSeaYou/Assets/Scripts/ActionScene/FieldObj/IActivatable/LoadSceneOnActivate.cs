@@ -7,11 +7,19 @@ public class LoadSceneOnActivate : MonoBehaviour, IActivatable
     [SerializeField] bool isGoal=false; 
     [SerializeField] Animator fadeAnimator;
     [SerializeField] private GameModeController_ActionScene gameModeController;
+    private bool goalReached;
+
     public void Activate()
     {
-        if (isGoal)
+        if (isGoal && !goalReached)
         {
-            PublicStaticStatus.ClearedChapter++;
+            goalReached = true;
+            StageCheckpoint.EndAttempt();
+            var area = GetComponentInParent<AreaInitializer>();
+            if (area && area.GoalChapter != PublicStaticStatus.Chapter.None)
+                PublicStaticStatus.ClearedChapter = area.GoalChapter;
+            else
+                PublicStaticStatus.ClearedChapter++; // TestArea and older scenes without a setting.
 
             Debug.Log(PublicStaticStatus.ClearedChapter + "‚ÉˆÚ‚è‚Ü‚·");
 

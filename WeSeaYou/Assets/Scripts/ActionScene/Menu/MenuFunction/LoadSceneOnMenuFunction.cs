@@ -11,6 +11,7 @@ public class LoadSceneOnMenuFunction : MonoBehaviour, IMenuFunction
     {
         gameModeController.ChangeGameMode(GameModeController_ActionScene.GameMode.Action,true);
         PublicStaticStatus.ClearedChapter=chapter;
+        StageCheckpoint.EndAttempt();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

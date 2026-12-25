@@ -182,6 +182,11 @@ public class MenuExecutor_ActionScene : MonoBehaviour
                 continue;
             }
 
+            // Down cycles back to the first selectable row.
+            if (PublicStaticStatus.IsKeyboardControl && direction == Vector2Int.down &&
+                !tabStructure.cursorObjects.Exists(item => item.position == nextPosition))
+                nextPosition = Vector2Int.zero;
+
             foreach (CursorObject cursorObject in tabStructure.cursorObjects)
             {
                 if (cursorObject.position == nextPosition)

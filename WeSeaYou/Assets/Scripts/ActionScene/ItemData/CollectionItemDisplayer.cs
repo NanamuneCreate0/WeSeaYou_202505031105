@@ -36,8 +36,8 @@ public class CollectionItemDisplayer : MonoBehaviour
             var rect = icon.rectTransform;
             rect.SetParent(slot.transform, false);
             rect.SetAsFirstSibling();
-            // The three 32px chest sprites have their visible center at (17.5, 6.5) from bottom left.
-            rect.anchorMin = new Vector2(-1.5f, 9.5f) / 32f;
+            // The 64x32 slice is fitted to a square slot. Its visible center is (31, 13).
+            rect.anchorMin = new Vector2(1f, 3f) / 64f;
             rect.anchorMax = rect.anchorMin + Vector2.one;
             rect.offsetMin = rect.offsetMax = Vector2.zero;
         }

@@ -2,6 +2,8 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 
+// Install scene bindings before gameplay components subscribe in OnEnable.
+[DefaultExecutionOrder(-2)]
 public class SceneInitializer_ActionScene : MonoBehaviour
 {
     [System.Serializable]
@@ -29,6 +31,12 @@ public class SceneInitializer_ActionScene : MonoBehaviour
 
     [SerializeField] private GameModeController_ActionScene gameModeController;
     [SerializeField] private ActionModeChanger actionModeChanger;
+    private void Awake()
+    {
+        if (gameObject.scene.name == "ActionScene_Nana2")
+            gameObject.AddComponent<Nana2Controls>().Initialize(actionModeChanger);
+    }
+
     void Start()
     {
         Application.targetFrameRate = 60;
@@ -40,13 +48,14 @@ public class SceneInitializer_ActionScene : MonoBehaviour
         actionModeChanger.ChangeActionMode(ActionModeChanger.ActionModeType.Neutral, ActionModeChanger.ActionModeType.Neutral);
         DebugFunction();
         //Chapter‚É‘Š“–‚·‚éStage‚ð—LŒø‰»
-        ActivateChapterArea();
+        GameObject area = ActivateChapterArea();
+        Vector3 spawn = StageCheckpoint.ResolveSpawn(area, StartObj.transform.position);
 
         foreach (StartObjectToPlace so in objects)
         {
             if (so.obj != null)
             {
-                so.obj.transform.position = StartObj.transform.position + so.offset;
+                so.obj.transform.position = spawn + so.offset;
             }
         }
 
@@ -55,7 +64,7 @@ public class SceneInitializer_ActionScene : MonoBehaviour
         SubBGMManager_ActionScene.Instance.PlayBGM(BGM2);
     }
 
-    private void ActivateChapterArea()
+    private GameObject ActivateChapterArea()
     {
         GameObject selectedArea = PublicStaticStatus.ClearedChapter switch
         {
@@ -71,6 +80,7 @@ public class SceneInitializer_ActionScene : MonoBehaviour
                 sibling.gameObject.SetActive(false);
         }
         selectedArea.SetActive(true);
+        return selectedArea;
     }
 
     public void SetStartObj(GameObject startObj)

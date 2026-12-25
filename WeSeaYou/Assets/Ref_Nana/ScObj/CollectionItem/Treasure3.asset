@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 3
   itemName: Treasure3
-  sprite: {fileID: 344420741233079915, guid: beebb920e5355e94f9580429d43793a1, type: 3}
+  sprite: {fileID: 369330436, guid: 4b54fdcaf3c542641b2c6b1ae064c165, type: 3}
