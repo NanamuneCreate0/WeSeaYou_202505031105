@@ -22,7 +22,8 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
     [Header("表示速度")]
     [SerializeField] private float charDelay = 0.05f;
     [SerializeField] private float slowCharDelay = 0.15f; // param=2 のときの1文字あたりの待ち時間
-
+    [Header("インスタンス")]
+    [SerializeField] private ChangeWaitScenarioAnim _changeWaitScenarioAnim;
     private TextTable _table;
     private Coroutine _typingCoroutine;
     private Action _onComplete;
@@ -164,7 +165,7 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
         _waitScenarioKeyUI.SetActive(true);
         if (_waitScenarioAnimator != null)
         {
-            _waitScenarioAnimator.Play("Wait_Scenario_Input_〇");//引数はPublicstaticStatusの値に応じて変える必要がある
+            _waitScenarioAnimator.Play(_changeWaitScenarioAnim.AnimationName);
         }
         else
         {
