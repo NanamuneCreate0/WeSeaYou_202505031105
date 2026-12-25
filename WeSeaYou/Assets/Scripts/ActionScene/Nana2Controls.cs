@@ -29,7 +29,7 @@ public sealed class Nana2Controls : MonoBehaviour
         p.Jump.ChangeBinding(1).WithPath("<Keyboard>/c");
         p.Move.ChangeBinding(2).Erase();
         p.SeaSkillMove.ChangeBinding(1).Erase();
-        ui.Move.ChangeBinding(5).Erase();
+        ui.Move.ChangeBinding(6).Erase();
         AddArrows(p.Move);
         AddArrows(ui.Move);
         Bind(p.SkillSelectLeft, "a");
@@ -37,7 +37,6 @@ public sealed class Nana2Controls : MonoBehaviour
         Bind(p.Decide, "z");
         Bind(p.Pause, "tab");
         Bind(p.StageReset, "r");
-        p.StageReset.AddBinding("<Gamepad>/rightTrigger");
         cancel = p.Get().AddAction("Cancel", InputActionType.Button, "<Keyboard>/x");
         cancel.performed += CancelSkill;
 

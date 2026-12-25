@@ -3,6 +3,7 @@ using UnityEngine;
 public class OperableObj : MonoBehaviour, IOperable//SeaSkillExcuter‚Ìó‘Ô‚ğó‚¯‚ÄF‚ğ•Ï‚¦‚é//IOperable‚Íinterface‚Æ‚µ‚Ä‚Ì‘¶İ‰¿’l‚È‚¢‚©‚à
 {
     [SerializeField] private SeaSkillExecutor _seaSkillExecutor;
+    private static readonly bool showSeaSkillColors = false;
     private static readonly Color candidateColor = new Color(1f, 0.4f, 0.7f, 0.3f);
     private static readonly Color targetColor = new Color(Color.yellow.r, Color.yellow.g, Color.yellow.b, 0.3f);
 
@@ -96,7 +97,7 @@ public class OperableObj : MonoBehaviour, IOperable//SeaSkillExcuter‚Ìó‘Ô‚ğó‚¯
             displayColor = Color.clear;
         }
 
-        view.ReflectUpdateColor(displayColor);
+        view.ReflectUpdateColor(showSeaSkillColors ? displayColor : Color.clear);
     }
     public void UpdateSize(int steps)
     {

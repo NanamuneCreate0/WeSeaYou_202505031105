@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class BombAbility : MonoBehaviour
 {
-    const float explodeAfterSeconds = 4f;
+    const float explodeAfterSeconds = 6f;
 
     private SpriteRenderer spriteRenderer;
 
@@ -16,38 +16,21 @@ public class BombAbility : MonoBehaviour
 
     private IEnumerator ExplodeCoroutine()
     {
-        // ”š”­‚Ü‚Å‚Ì2/5‚ÌŽžŠÔ‘Ò‚Â
-        yield return new WaitForSeconds(explodeAfterSeconds * 2f / 5f);
+        const float warningSeconds = 4f;
+        yield return new WaitForSeconds(explodeAfterSeconds - warningSeconds);
 
-        VirtualAnimPlay();
-
-        // Žc‚è‚ÌŽžŠÔ‘Ò‚Â
-        yield return new WaitForSeconds(explodeAfterSeconds * 3f / 5f);
+        Color original = spriteRenderer.color;
+        float phase = 0f;
+        for (float elapsed = 0f; elapsed < warningSeconds; elapsed += Time.deltaTime)
+        {
+            float frequency = Mathf.Lerp(1f, 5f, elapsed / warningSeconds);
+            spriteRenderer.color = Color.Lerp(original, Color.red, Mathf.PingPong(phase, 1f));
+            yield return null;
+            phase += 2f * frequency * Time.deltaTime;
+        }
 
         OnExplod();
         Destroy(gameObject);
-    }
-
-    private void VirtualAnimPlay()
-    {
-        StartCoroutine(VirtualAnimCoroutine());
-    }
-    private IEnumerator VirtualAnimCoroutine()
-    {
-        Color red = Color.red;
-        Color white = Color.white;
-
-        float elapsed = 0f;
-
-        while (true)
-        {
-            elapsed += Time.deltaTime;
-
-            float value = Mathf.PingPong(elapsed / 0.5f, 1f);
-            spriteRenderer.color = Color.Lerp(red, white, value);
-
-            yield return null;
-        }
     }
 
     private void OnExplod()
