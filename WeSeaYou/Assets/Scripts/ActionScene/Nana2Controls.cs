@@ -31,7 +31,7 @@ public sealed class Nana2Controls : MonoBehaviour
         p.SeaSkillMove.ChangeBinding(1).Erase();
         ui.Move.ChangeBinding(6).Erase();
         AddArrows(p.Move);
-        AddArrows(ui.Move);
+        AddArrows(ui.Move, includeUp: true);
         Bind(p.SkillSelectLeft, "a");
         Bind(p.SkillSelectRight, "d");
         Bind(p.Decide, "z");
@@ -55,12 +55,14 @@ public sealed class Nana2Controls : MonoBehaviour
 
     private static void Bind(InputAction action, string key) => action.AddBinding("<Keyboard>/" + key);
 
-    private static void AddArrows(InputAction action)
+    private static void AddArrows(InputAction action, bool includeUp = false)
     {
-        action.AddCompositeBinding("2DVector(mode=1)")
+        var arrows = action.AddCompositeBinding("2DVector(mode=1)")
             .With("Left", "<Keyboard>/leftArrow")
             .With("Right", "<Keyboard>/rightArrow")
             .With("Down", "<Keyboard>/downArrow");
+        if (includeUp)
+            arrows.With("Up", "<Keyboard>/upArrow");
     }
 
     private void CancelSkill(InputAction.CallbackContext context)
