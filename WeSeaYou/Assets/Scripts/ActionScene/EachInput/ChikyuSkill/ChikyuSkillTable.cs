@@ -22,7 +22,7 @@ public class ChikyuSkillTable : MonoBehaviour
 
     [SerializeField] private Image cancel, leftShoulder, rightShoulder;
     [SerializeField] private Image leftPad, rightPad;
-    private Image pressed;
+    private Image pressed, cancelKey;
     private float releaseTime;
 
     public void PressDecide() => Press(decide, decide && decide.sprite == circle ? circlePressed : crossPressed);
@@ -41,7 +41,13 @@ public class ChikyuSkillTable : MonoBehaviour
         ResetButton();
         if (!button || !button.isActiveAndEnabled) return;
         pressed = button;
-        button.overrideSprite = frame;
+        if (KeyboardHints.Active)
+        {
+            if (button == cancel) cancelKey.sprite = KeyboardHints.Key(HintKey.X, true);
+            else button.overrideSprite = KeyboardHints.Key(button == decide ? HintKey.Z :
+                button == rightShoulder ? HintKey.D : HintKey.A, true);
+        }
+        else button.overrideSprite = frame;
         releaseTime = Time.unscaledTime + 0.12f;
     }
 
@@ -53,6 +59,12 @@ public class ChikyuSkillTable : MonoBehaviour
         var player = InputManager.Instance.actions.Player;
         var exit = ChikyuSkillHand.CancelAction;
         bool pulse = (Time.time - hintStart) % 1.5f >= 1f;
+        if (KeyboardHints.Active)
+        {
+            decide.overrideSprite = KeyboardHints.Key(HintKey.Z, pulse || pressed == decide || player.Decide.IsPressed());
+            cancelKey.sprite = KeyboardHints.Key(HintKey.X, pressed == cancel || KeyboardHints.CancelPressed);
+            return;
+        }
         decide.overrideSprite = pulse || pressed == decide || player.Decide.IsPressed()
             ? (decide.sprite == circle ? circlePressed : crossPressed) : null;
         cancel.overrideSprite = pressed == cancel || exit.IsPressed()
@@ -62,6 +74,11 @@ public class ChikyuSkillTable : MonoBehaviour
     private void ResetButton()
     {
         if (pressed) pressed.overrideSprite = null;
+        if (KeyboardHints.Active && pressed)
+        {
+            if (pressed == leftShoulder) pressed.overrideSprite = KeyboardHints.Key(HintKey.A);
+            if (pressed == rightShoulder) pressed.overrideSprite = KeyboardHints.Key(HintKey.D);
+        }
         pressed = null;
     }
 
@@ -70,6 +87,7 @@ public class ChikyuSkillTable : MonoBehaviour
     private void OnEnable()
     {
         PublicStaticStatus.ChangeKeyConfig += RefreshControls;
+        if (KeyboardHints.Active) RefreshControls();
     }
 
     private void OnDisable()
@@ -96,6 +114,11 @@ public class ChikyuSkillTable : MonoBehaviour
         var keys = GetHintKeys();
         decide.sprite = keys.decideIsCircle ? circle : cross;
         cancel.sprite = keys.cancelIsTriangle ? triangle : square;
+        decide.overrideSprite = KeyboardHints.Active ? KeyboardHints.Key(HintKey.Z) : null;
+        cancel.overrideSprite = null;
+        cancelKey = KeyboardHints.ConfigureCancel(cancel, cancelKey);
+        leftShoulder.overrideSprite = KeyboardHints.Active ? KeyboardHints.Key(HintKey.A) : null;
+        rightShoulder.overrideSprite = KeyboardHints.Active ? KeyboardHints.Key(HintKey.D) : null;
         easyControls.SetActive(PublicStaticStatus.UseEasyChikyuSkill);
     }
 

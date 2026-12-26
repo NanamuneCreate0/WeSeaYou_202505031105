@@ -83,7 +83,7 @@ public class ConfirmPrompt : MonoBehaviour
         var decide = InputManager.Instance.actions.Player.Decide;
         bool east = decide.bindings[0].effectivePath == "<Gamepad>/buttonEast";
         int frame = Mathf.FloorToInt((Time.unscaledTime - shownAt) / frameSeconds) % 2;
-        icon.sprite = east ? circle[frame] : cross[frame];
+        icon.sprite = KeyboardHints.Active ? KeyboardHints.Key(HintKey.Z, frame == 1) : east ? circle[frame] : cross[frame];
     }
 
     private void SetVisible(bool visible)

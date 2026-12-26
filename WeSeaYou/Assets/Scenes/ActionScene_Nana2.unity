@@ -182784,7 +182784,7 @@ PrefabInstance:
       objectReference: {fileID: 966458788}
     - target: {fileID: 5878871774347067009, guid: dc995b3f1fd08b9449a1ab0f0a86c0ee, type: 3}
       propertyPath: jumpPower
-      value: 800
+      value: 760
       objectReference: {fileID: 0}
     - target: {fileID: 5878871774347067009, guid: dc995b3f1fd08b9449a1ab0f0a86c0ee, type: 3}
       propertyPath: moveSpeed
@@ -340477,6 +340477,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FieldUI
       objectReference: {fileID: 0}
+    - target: {fileID: 2532850934974265286, guid: ae2f41198c4832b43a5acfbbf84f3fec, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 3373460106516394748, guid: ae2f41198c4832b43a5acfbbf84f3fec, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -340556,6 +340560,14 @@ PrefabInstance:
     - target: {fileID: 3373460106516394748, guid: ae2f41198c4832b43a5acfbbf84f3fec, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5441374796148111024, guid: ae2f41198c4832b43a5acfbbf84f3fec, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6037820020958862658, guid: ae2f41198c4832b43a5acfbbf84f3fec, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 39
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -467557,6 +467569,12 @@ MonoBehaviour:
   swapped:
   - {fileID: 686429240, guid: de03472b8142ce14d851eb724dd29a67, type: 3}
   - {fileID: 1236586860, guid: de03472b8142ce14d851eb724dd29a67, type: 3}
+  cross: {fileID: 0}
+  crossDown: {fileID: 0}
+  circle: {fileID: 0}
+  circleDown: {fileID: 0}
+  triangle: {fileID: 0}
+  square: {fileID: 0}
 --- !u!4 &1221083148761132368 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 223103738818215212, guid: ec39f5a87f4ecea40a241d1a8e4948f4, type: 3}
@@ -467586,6 +467604,12 @@ MonoBehaviour:
   swapped:
   - {fileID: 959559096, guid: de03472b8142ce14d851eb724dd29a67, type: 3}
   - {fileID: 1029038122, guid: de03472b8142ce14d851eb724dd29a67, type: 3}
+  cross: {fileID: 0}
+  crossDown: {fileID: 0}
+  circle: {fileID: 0}
+  circleDown: {fileID: 0}
+  triangle: {fileID: 0}
+  square: {fileID: 0}
 --- !u!1 &2098627024600483125 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8868828330131091035, guid: ec39f5a87f4ecea40a241d1a8e4948f4, type: 3}
@@ -467750,6 +467774,12 @@ MonoBehaviour:
   swapped:
   - {fileID: -62468888, guid: de03472b8142ce14d851eb724dd29a67, type: 3}
   - {fileID: 471156864, guid: de03472b8142ce14d851eb724dd29a67, type: 3}
+  cross: {fileID: 0}
+  crossDown: {fileID: 0}
+  circle: {fileID: 0}
+  circleDown: {fileID: 0}
+  triangle: {fileID: 0}
+  square: {fileID: 0}
 --- !u!4 &6815719808969755688 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 223103738818215212, guid: ec39f5a87f4ecea40a241d1a8e4948f4, type: 3}
@@ -467775,6 +467805,12 @@ MonoBehaviour:
   button: {fileID: 0}
   normal: []
   swapped: []
+  cross: {fileID: 0}
+  crossDown: {fileID: 0}
+  circle: {fileID: 0}
+  circleDown: {fileID: 0}
+  triangle: {fileID: 0}
+  square: {fileID: 0}
 --- !u!4 &6815719809993623790 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 223103738818215212, guid: ec39f5a87f4ecea40a241d1a8e4948f4, type: 3}
@@ -467800,6 +467836,12 @@ MonoBehaviour:
   button: {fileID: 0}
   normal: []
   swapped: []
+  cross: {fileID: 0}
+  crossDown: {fileID: 0}
+  circle: {fileID: 0}
+  circleDown: {fileID: 0}
+  triangle: {fileID: 0}
+  square: {fileID: 0}
 --- !u!4 &6815719810402448476 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 223103738818215212, guid: ec39f5a87f4ecea40a241d1a8e4948f4, type: 3}
@@ -467825,6 +467867,12 @@ MonoBehaviour:
   button: {fileID: 0}
   normal: []
   swapped: []
+  cross: {fileID: 0}
+  crossDown: {fileID: 0}
+  circle: {fileID: 0}
+  circleDown: {fileID: 0}
+  triangle: {fileID: 0}
+  square: {fileID: 0}
 --- !u!114 &7748422807590177442
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -467849,6 +467897,12 @@ MonoBehaviour:
   swapped:
   - {fileID: -62468888, guid: de03472b8142ce14d851eb724dd29a67, type: 3}
   - {fileID: 471156864, guid: de03472b8142ce14d851eb724dd29a67, type: 3}
+  cross: {fileID: 0}
+  crossDown: {fileID: 0}
+  circle: {fileID: 0}
+  circleDown: {fileID: 0}
+  triangle: {fileID: 0}
+  square: {fileID: 0}
 --- !u!114 &7748422808714248325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -467869,6 +467923,12 @@ MonoBehaviour:
   button: {fileID: 0}
   normal: []
   swapped: []
+  cross: {fileID: 0}
+  crossDown: {fileID: 0}
+  circle: {fileID: 0}
+  circleDown: {fileID: 0}
+  triangle: {fileID: 0}
+  square: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

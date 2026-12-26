@@ -96,6 +96,8 @@ public sealed class SeaSkillTargetGuide : MonoBehaviour
 
     private void Hint(Image image, Camera camera, bool right)
     {
+        var action = right ? InputManager.Instance.actions.Player.SkillSelectRight : InputManager.Instance.actions.Player.SkillSelectLeft;
+        image.overrideSprite = KeyboardHints.Active ? KeyboardHints.Key(right ? HintKey.D : HintKey.A, action.IsPressed()) : null;
         var candidate = executor.GetNeighbor(right);
         if (!candidate)
         {

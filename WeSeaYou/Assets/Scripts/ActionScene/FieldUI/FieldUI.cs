@@ -13,7 +13,7 @@ public sealed class FieldUI : MonoBehaviour
     public Sprite seaFace, mareFace, greySea, greyMare;
     public Sprite[] seaName, mareName, separateSkills, combinedSkills, bagFrames;
     [SerializeField] private Sprite triangle, triangleRed, square, squareRed;
-    private Image chikyuButton, seaButton, routineButton;
+    private Image chikyuButton, seaButton, routineButton, tab;
     [Min(0.01f)] public float frameSeconds = 0.1f;
 
     private Mode active;
@@ -25,6 +25,7 @@ public sealed class FieldUI : MonoBehaviour
         chikyuButton = CreateButton(chikyu);
         seaButton = CreateButton(sea);
         routineButton = CreateButton(combined);
+        tab = KeyboardHints.AddKey(bag, new Vector2(96, 48), 12);
     }
 
     private static Image CreateButton(Image skill)
@@ -103,9 +104,21 @@ public sealed class FieldUI : MonoBehaviour
     {
         int index = menu ? Mathf.Min(1 + Mathf.FloorToInt((Time.unscaledTime - bagStart) / 0.1f), bagFrames.Length - 1) : 0;
         Sprite frame = bagFrames[index];
+        if (KeyboardHints.Active) tab.sprite = KeyboardHints.Key(HintKey.Tab, menu);
         if (bag.sprite == frame) return;
         bag.sprite = frame;
         bag.SetNativeSize();
+        SetBagLabel();
+    }
+
+    private void SetBagLabel()
+    {
+        tab.enabled = KeyboardHints.Active;
+        bag.type = tab.enabled ? Image.Type.Filled : Image.Type.Simple;
+        bag.fillMethod = Image.FillMethod.Vertical;
+        bag.fillOrigin = (int)Image.OriginVertical.Top;
+        bag.fillAmount = tab.enabled ? 1f - 12f / bag.sprite.rect.height : 1f;
+        if (tab.enabled) tab.sprite = KeyboardHints.Key(HintKey.Tab, menu);
     }
 
     private void Update()
@@ -116,6 +129,7 @@ public sealed class FieldUI : MonoBehaviour
 
     private void Layout()
     {
+        SetBagLabel();
         bool routine = PublicStaticStatus.UseSkillRoutine;
         combined.enabled = routineButton.enabled = routine;
         chikyu.enabled = chikyuButton.enabled = !routine;
@@ -126,6 +140,15 @@ public sealed class FieldUI : MonoBehaviour
 
     private void UpdateButtons()
     {
+        bool keyboard = KeyboardHints.Active;
+        var rect = seaButton.rectTransform;
+        rect.anchorMin = new Vector2((keyboard ? -9f : 7f) / sea.sprite.rect.width, 0);
+        if (keyboard)
+        {
+            chikyuButton.sprite = KeyboardHints.Key(HintKey.S, active == Mode.ChikyuSkill);
+            seaButton.sprite = KeyboardHints.Key(HintKey.Space, active == Mode.UtyuSkill);
+            return;
+        }
         var player = InputManager.Instance.actions.Player;
         chikyuButton.sprite = ButtonSprite(player.ChikyuSkill, active == Mode.ChikyuSkill);
         seaButton.sprite = ButtonSprite(player.SeaSkill, active == Mode.UtyuSkill);

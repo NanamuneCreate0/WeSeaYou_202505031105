@@ -25,6 +25,88 @@ public class KeyConfigReflector_TV : MonoBehaviour
     private SpriteRenderer screen;
     private Sprite lastFrame;
     private Sprite[] icons;
+    private SpriteRenderer key, secondKey, backdrop, pushLabel, buttonLabel;
+
+    // Reuse the original lettering around the wider Space key on TV02.
+    private SpriteRenderer Caption(Sprite sprite, int x)
+    {
+        var caption = Overlay(sprite.name, 2);
+        caption.sprite = sprite;
+        caption.transform.localPosition = new Vector3(x, 89, 0) / 32f;
+        return caption;
+    }
+
+    private SpriteRenderer Overlay(string label, int order)
+    {
+        var child = new GameObject(label);
+        child.layer = gameObject.layer;
+        child.transform.SetParent(transform, false);
+        var renderer = child.AddComponent<SpriteRenderer>();
+        renderer.sharedMaterial = screen.sharedMaterial;
+        renderer.sortingLayerID = screen.sortingLayerID;
+        renderer.sortingOrder = screen.sortingOrder + order;
+        return renderer;
+    }
+
+    private void HideKeyboard()
+    {
+        if (key) key.enabled = backdrop.enabled = false;
+        if (secondKey) secondKey.enabled = false;
+        if (pushLabel) pushLabel.enabled = buttonLabel.enabled = false;
+    }
+
+    // Pixel offsets from the Aseprite canvas pivot. Cover the baked glyph,
+    // including the exposed edge when the replacement key moves down.
+    private void ShowKey(HintKey glyph, bool down, int x, int y = 97)
+    {
+        if (!key)
+        {
+            backdrop = Overlay("Screen background", 1);
+            backdrop.sprite = KeyboardHints.Instance.scanlines;
+            key = Overlay("Keyboard", 2);
+        }
+        key.enabled = backdrop.enabled = true;
+        key.sprite = KeyboardHints.Key(glyph, down, true);
+        key.transform.localPosition = backdrop.transform.localPosition = new Vector3(x, y, 0) / 32f;
+        backdrop.transform.localScale = Vector3.one;
+    }
+
+    private void ShowKeyboard(int index, bool pressed)
+    {
+        switch (tvNumber)
+        {
+            case 1: ShowKey(HintKey.C, pressed, -26); break;
+            case 2 when index < 8:
+                // Space replaces both the pad glyph and its double-tap suffix.
+                ShowKey(HintKey.Space, pressed, -34);
+                backdrop.transform.localPosition = new Vector3(-24, 97, 0) / 32f;
+                backdrop.transform.localScale = new Vector3(94f / 16, 1, 1);
+                if (!pushLabel)
+                {
+                    pushLabel = Caption(KeyboardHints.Instance.push, -84);
+                    buttonLabel = Caption(KeyboardHints.Instance.button, -8);
+                }
+                pushLabel.enabled = buttonLabel.enabled = true;
+                break;
+            case 2:
+                ShowKey(HintKey.Left, index >= 14, -40);
+                if (!secondKey) secondKey = Overlay("Right", 2);
+                secondKey.enabled = true;
+                secondKey.sprite = KeyboardHints.Key(HintKey.Right, index >= 9 && index <= 12, true);
+                secondKey.transform.localPosition = new Vector3(-20, 97, 0) / 32f;
+                backdrop.transform.localPosition = new Vector3(-30, 97, 0) / 32f;
+                backdrop.transform.localScale = new Vector3(36f / 16, 1, 1);
+                break;
+            case 3: ShowKey(HintKey.Down, index is 1 or 2 or >= 10 and <= 13, -30); break;
+            case 4:
+            case 6: ShowKey(HintKey.S, pressed, -26); break;
+            case 7 when index >= 8:
+                ShowKey(HintKey.R, index is >= 9 and <= 11 or >= 14 and <= 17, -21, 73);
+                break;
+            case 8:
+            case 9: ShowKey(HintKey.S, false, -73); break;
+        }
+    }
 
     private void Awake()
     {
@@ -57,6 +139,7 @@ public class KeyConfigReflector_TV : MonoBehaviour
         PublicStaticStatus.ChangeKeyConfig -= ApplyKeyConfig;
         if (button) button.enabled = false;
         HideHints();
+        HideKeyboard();
     }
 
     private void HideHints()
@@ -79,7 +162,11 @@ public class KeyConfigReflector_TV : MonoBehaviour
                 animator.runtimeAnimatorController = controller;
         }
 
-        if (!button) return;
+        if (!button)
+        {
+            UpdateButton(screen.sprite);
+            return;
+        }
         if (tvNumber == 2)
         {
             // The two activation captions have different widths.
@@ -97,27 +184,20 @@ public class KeyConfigReflector_TV : MonoBehaviour
     private void LateUpdate()
     {
         // Read the actual Animator frame, including pauses and skipped frames.
-        if (button && screen.sprite != lastFrame) UpdateButton(screen.sprite);
+        if (screen.sprite != lastFrame) UpdateButton(screen.sprite);
     }
 
     private void UpdateButton(Sprite frame)
     {
         lastFrame = frame;
         HideHints();
-        if (!frame)
-        {
-            button.enabled = false;
-            return;
-        }
+        HideKeyboard();
+        if (button) button.enabled = false;
+        if (!frame || tvNumber is 5 or 10) return;
 
         // Aseprite names each sprite Frame_0 ... Frame_19.
         string name = frame.name;
-        if (!int.TryParse(name.AsSpan(name.LastIndexOf('_') + 1), out int index)
-            || (tvNumber == 2 && index >= 8))
-        {
-            button.enabled = false;
-            return;
-        }
+        if (!int.TryParse(name.AsSpan(name.LastIndexOf('_') + 1), out int index)) return;
 
         // The two new clips stop tapping the activation key at different frames.
         bool odd = (index & 1) != 0;
@@ -131,6 +211,12 @@ public class KeyConfigReflector_TV : MonoBehaviour
             8 or 9 => false,
             _ => false
         };
+        if (KeyboardHints.Active)
+        {
+            ShowKeyboard(index, pressed);
+            return;
+        }
+        if (!button || (tvNumber == 2 && index >= 8)) return;
         if (decideHint)
         {
             // The key that opens the skill also closes it.

@@ -12,6 +12,7 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
     [SerializeField] private Image cancel;
     [SerializeField] private Sprite triangle, trianglePressed, square, squarePressed;
     private InputAction cancelAction;
+    private Image cancelKey;
 
     private float hintStart;
 
@@ -65,12 +66,14 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
         cancelAction = PublicStaticStatus.UseSkillRoutine ? player.SkillRoutine : player.SeaSkill;
         cancelAction.started += PressCancel;
         cancel.sprite = cancelAction.bindings[0].effectivePath == "<Gamepad>/buttonNorth" ? triangle : square;
+        cancelKey = KeyboardHints.ConfigureCancel(cancel, cancelKey);
         hintStart = Time.time;
         ResetFrames();
     }
 
     private void PressCancel(InputAction.CallbackContext context)
     {
+        if (KeyboardHints.Active) return;
         cancel.overrideSprite = cancel.sprite == triangle ? trianglePressed : squarePressed;
     }
 
@@ -81,8 +84,10 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
         var action = simple ? player.Move : player.SeaSkillMove;
         Vector2 input = action.ReadValue<Vector2>();
 
-        bool showPress = cancelAction.IsPressed() || (Time.time - hintStart) % 1.5f >= 1f;
-        cancel.overrideSprite = showPress ? (cancel.sprite == triangle ? trianglePressed : squarePressed) : null;
+        bool pulse = (Time.time - hintStart) % 1.5f >= 1f;
+        if (KeyboardHints.Active)
+            cancelKey.sprite = KeyboardHints.Key(HintKey.X, pulse || KeyboardHints.CancelPressed);
+        else cancel.overrideSprite = (pulse || cancelAction.IsPressed()) ? (cancel.sprite == triangle ? trianglePressed : squarePressed) : null;
         SetFrames(simple, input);
     }
 
@@ -98,7 +103,8 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
         var left = simple ? leftPad : leftR;
         var right = simple ? rightPad : rightR;
         var down = simple ? downPad : downR;
-        bool movingDown = input.y < -0.5f;
+        bool jump = simple && KeyboardHints.Active && InputManager.Instance.actions.Player.Jump.IsPressed();
+        bool movingDown = input.y < -0.5f || jump;
         bool movingLeft = input.x < -0.1f;
         bool movingRight = input.x > 0.1f;
         bool idle = !movingDown && !movingLeft && !movingRight;
@@ -108,6 +114,13 @@ public sealed class SeaSkillMoveGuide : MonoBehaviour
         left.enabled = idle ? phase < 0.5f : movingLeft && !movingDown;
         right.enabled = idle ? phase >= 0.5f && phase < 1f : movingRight && !movingDown;
         down.enabled = idle ? phase >= 1f : movingDown;
+        if (simple && KeyboardHints.Active)
+        {
+            left.overrideSprite = KeyboardHints.Key(HintKey.Left, movingLeft);
+            right.overrideSprite = KeyboardHints.Key(HintKey.Right, movingRight);
+            down.overrideSprite = KeyboardHints.Key(jump ? HintKey.C : HintKey.Down, movingDown);
+            return;
+        }
         left.overrideSprite = movingLeft ? (simple ? leftPadPressed : leftRPressed) : null;
         right.overrideSprite = movingRight ? (simple ? rightPadPressed : rightRPressed) : null;
         down.overrideSprite = movingDown ? (simple ? downPadPressed : downRPressed) : null;
