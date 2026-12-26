@@ -17,14 +17,17 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
     [SerializeField] private TMP_Text _nameText;
     [SerializeField] private GameObject[] _nameTextPanels;
     [SerializeField] private GameObject[] _namePanels;
+    [SerializeField] private GameObject _waitScenarioKeyUI;
 
     [Header("表示速度")]
     [SerializeField] private float charDelay = 0.05f;
     [SerializeField] private float slowCharDelay = 0.15f; // param=2 のときの1文字あたりの待ち時間
-
+    [Header("インスタンス")]
+    [SerializeField] private ChangeWaitScenarioAnim _changeWaitScenarioAnim;
     private TextTable _table;
     private Coroutine _typingCoroutine;
     private Action _onComplete;
+    private Animator _waitScenarioAnimator;
 
     private const int NAME_INDEX_SEA = 0;
     private const int NAME_INDEX_MARE = 1;
@@ -40,6 +43,7 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
     private void Awake()
     {
         //_table = new TextTable(_scenarioText);
+        _waitScenarioAnimator = _waitScenarioKeyUI.GetComponent<Animator>();
     }
 
     public void SetTable(TextTable table)
@@ -54,7 +58,7 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
         {
             _nameTextPanels[i].SetActive(false);
         }
-        for(int i = 0; i < _namePanels.Length; i++)
+        for (int i = 0; i < _namePanels.Length; i++)
         {
             _namePanels[i].SetActive(false);
         }
@@ -93,12 +97,14 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
             // 1回目のクリック: 全文表示にするだけ
             _messageText.maxVisibleCharacters = _messageText.textInfo.characterCount;
             IsTyping = false;
+            StartWaitScenarioInputAnim();
             return;
         }
 
         // 2回目のクリック: TEXTコマンドの完了時刻
         if (_onComplete != null)
         {
+            _waitScenarioKeyUI.SetActive(false);
             var cb = _onComplete;
             _onComplete = null;   // 先にnull(二重発火ガード)
             OnTextAdvanced?.Invoke();
@@ -124,6 +130,7 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
             yield return new WaitForSeconds(delay);
         }
 
+        StartWaitScenarioInputAnim();
         IsTyping = false;
     }
 
@@ -137,7 +144,7 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
                 break;
             case "SEA":
                 _nameTextPanels[NAME_INDEX_SEA].SetActive(true);
-                _namePanels[1].SetActive(true); 
+                _namePanels[1].SetActive(true);
                 break;
             case "FKSEA":
                 _nameTextPanels[NAME_INDEX_FKSEA].SetActive(true);
@@ -150,6 +157,19 @@ public class TextExecutor : MonoBehaviour, IScenarioCommand, IInputReceiver
             default:
                 Debug.LogWarning($"Unknown name: {entry.Name}");
                 break;
+        }
+    }
+
+    private void StartWaitScenarioInputAnim()
+    {
+        _waitScenarioKeyUI.SetActive(true);
+        if (_waitScenarioAnimator != null)
+        {
+            _waitScenarioAnimator.Play(_changeWaitScenarioAnim.AnimationName);
+        }
+        else
+        {
+            Debug.LogWarning("Animator component not found on the wait scenario key UI.");
         }
     }
 }

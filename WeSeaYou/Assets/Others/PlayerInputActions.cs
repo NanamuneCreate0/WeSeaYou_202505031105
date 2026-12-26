@@ -1115,8 +1115,8 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""93ac94cd-642d-44ef-b3cb-d4c606c40826"",
-                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""id"": ""240b96c1-6b8d-4ab8-aed2-8a4492ee7843"",
+                    ""path"": ""<Gamepad>/buttonEast"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
