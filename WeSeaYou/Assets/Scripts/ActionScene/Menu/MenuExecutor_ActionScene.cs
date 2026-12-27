@@ -128,8 +128,7 @@ public class MenuExecutor_ActionScene : MonoBehaviour
         {
             nextTab = 0;
         }
-        currentTab = (Tab)nextTab;
-        if (initialize) currentTab = (Tab)0;
+        currentTab = initialize ? Tab.Config : (Tab)nextTab;
         
         //cursorPosition‚à0
         cursorPosition = Vector2Int.zero;
