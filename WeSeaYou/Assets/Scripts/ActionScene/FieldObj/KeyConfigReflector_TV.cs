@@ -30,7 +30,7 @@ public class KeyConfigReflector_TV : MonoBehaviour
     // Reuse the original lettering around the wider Space key on TV02.
     private SpriteRenderer Caption(Sprite sprite, int x)
     {
-        var caption = Overlay(sprite.name, 2);
+        var caption = Overlay(sprite.name, 3);
         caption.sprite = sprite;
         caption.transform.localPosition = new Vector3(x, 89, 0) / 32f;
         return caption;
@@ -61,9 +61,9 @@ public class KeyConfigReflector_TV : MonoBehaviour
     {
         if (!key)
         {
-            backdrop = Overlay("Screen background", 1);
+            backdrop = Overlay("Screen background", 2);
             backdrop.sprite = KeyboardHints.Instance.scanlines;
-            key = Overlay("Keyboard", 2);
+            key = Overlay("Keyboard", 3);
         }
         key.enabled = backdrop.enabled = true;
         key.sprite = KeyboardHints.Key(glyph, down, true);
@@ -90,7 +90,7 @@ public class KeyConfigReflector_TV : MonoBehaviour
                 break;
             case 2:
                 ShowKey(HintKey.Left, index >= 14, -40);
-                if (!secondKey) secondKey = Overlay("Right", 2);
+                if (!secondKey) secondKey = Overlay("Right", 3);
                 secondKey.enabled = true;
                 secondKey.sprite = KeyboardHints.Key(HintKey.Right, index >= 9 && index <= 12, true);
                 secondKey.transform.localPosition = new Vector3(-20, 97, 0) / 32f;

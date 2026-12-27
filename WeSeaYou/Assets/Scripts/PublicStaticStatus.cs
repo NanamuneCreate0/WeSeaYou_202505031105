@@ -70,7 +70,7 @@ public static class PublicStaticStatus
     public static bool UseEasyChikyuSkill => !IsKeyboardControl && EasyChikyuSkill_Config;
     public static bool UseEasyUtyuSkill => IsKeyboardControl || EasyUtyuSkill_Config;
 
-    private static bool skillRoutine_Config = false;
+    private static bool skillRoutine_Config = true;
     public static bool SkillRoutine_Config
     {
         get { return skillRoutine_Config; }

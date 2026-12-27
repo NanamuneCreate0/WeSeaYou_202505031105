@@ -13,9 +13,9 @@ public class SeaSkillExecutor : MonoBehaviour
     [SerializeField] float resistance;
     [SerializeField] float power;
     [SerializeField] private LayerMask _targetLayer;
-    const float _jumpForceLv0 = 8f;
-    const float _jumpForceLv1 = 9f;
-    const float _jumpForceLv2 = 10f;
+    [SerializeField, Min(0f)] private float _jumpForceLv0 = 8f;
+    [SerializeField, Min(0f)] private float _jumpForceLv1 = 9f;
+    [SerializeField, Min(0f)] private float _jumpForceLv2 = 10f;
 
     //Main Obj or Status
     private bool skillActivated = false;
@@ -31,8 +31,8 @@ public class SeaSkillExecutor : MonoBehaviour
     bool isCharging = false;
     float chargeTime;
     int chargeLevel;
-    const float level1Time = 0.75f;
-    const float level2Time = 1.5f;
+    const float level1Time = 0.45f;
+    const float level2Time = 0.9f;
 
     void Awake()
     {
