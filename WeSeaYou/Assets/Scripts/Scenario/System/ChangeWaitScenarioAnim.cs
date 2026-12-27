@@ -14,13 +14,13 @@ public class ChangeWaitScenarioAnim : MonoBehaviour
         _waitScenarioAnimator = _waitScenarioKeyUI.GetComponent<Animator>();
         if (PublicStaticStatus.SwapABXY)
         {
-            _currentAnimationName_gamePad = "Wait_Scenario_Input_×";
-            InputManager.Instance.actions.UI.AdvanceText.ApplyBindingOverride(2, "<Gamepad>/buttonSouth");
+            _currentAnimationName_gamePad = "Wait_Scenario_Input_〇";
+            InputManager.Instance.actions.UI.AdvanceText.ApplyBindingOverride(2, "<Gamepad>/buttonEast");
         }
         else
         {
-            _currentAnimationName_gamePad = "Wait_Scenario_Input_〇";
-            InputManager.Instance.actions.UI.AdvanceText.ApplyBindingOverride(2, "<Gamepad>/buttonEast");
+            _currentAnimationName_gamePad = "Wait_Scenario_Input_×";
+            InputManager.Instance.actions.UI.AdvanceText.ApplyBindingOverride(2, "<Gamepad>/buttonSouth");
         }
         AnimationName = _currentAnimationName_gamePad;
     }
