@@ -185045,6 +185045,9 @@ MonoBehaviour:
   _targetLayer:
     serializedVersion: 2
     m_Bits: 256
+  _jumpForceLv0: 8
+  _jumpForceLv1: 10
+  _jumpForceLv2: 11
 --- !u!4 &1003683385
 Transform:
   m_ObjectHideFlags: 0
